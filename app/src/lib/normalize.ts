@@ -1,0 +1,103 @@
+import { POSE, type Frame, type Point3, type SignRecording } from './types';
+
+/**
+ * Normalised frame: every point is expressed relative to the shoulder midpoint
+ * and divided by shoulder width, so body size and camera distance cancel out.
+ * For left-handed signers x is flipped so the dominant hand is always "rh".
+ */
+export interface NormFrame {
+  t: number;
+  pose: Point3[] | null;
+  /** dominant hand */
+  dom: Point3[] | null;
+  /** non-dominant hand */
+  nondom: Point3[] | null;
+}
+
+const sub = (a: Point3, b: Point3): Point3 => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+export const dist = (a: Point3, b: Point3) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+
+export interface BodyFrame {
+  origin: Point3;
+  scale: number;
+}
+
+/** Shoulder midpoint + shoulder width, from one frame's pose. */
+export function bodyFrame(pose: Point3[] | null): BodyFrame | null {
+  if (!pose) return null;
+  const ls = pose[POSE.LEFT_SHOULDER];
+  const rs = pose[POSE.RIGHT_SHOULDER];
+  if (!ls || !rs) return null;
+  const scale = Math.hypot(ls[0] - rs[0], ls[1] - rs[1]);
+  if (scale < 1e-4) return null;
+  return { origin: [(ls[0] + rs[0]) / 2, (ls[1] + rs[1]) / 2, (ls[2] + rs[2]) / 2], scale };
+}
+
+/** Median body frame over the recording: stable against single-frame jitter. */
+export function medianBodyFrame(frames: Frame[]): BodyFrame | null {
+  const bfs = frames.map((f) => bodyFrame(f.pose)).filter((b): b is BodyFrame => !!b);
+  if (!bfs.length) return null;
+  const med = (xs: number[]) => {
+    const s = [...xs].sort((a, b) => a - b);
+    return s[Math.floor(s.length / 2)];
+  };
+  return {
+    origin: [med(bfs.map((b) => b.origin[0])), med(bfs.map((b) => b.origin[1])), med(bfs.map((b) => b.origin[2]))],
+    scale: med(bfs.map((b) => b.scale)),
+  };
+}
+
+function normPoints(pts: Point3[] | null, bf: BodyFrame, flipX: boolean): Point3[] | null {
+  if (!pts) return null;
+  return pts.map((p) => {
+    const d = sub(p, bf.origin);
+    return [(flipX ? -d[0] : d[0]) / bf.scale, d[1] / bf.scale, d[2] / bf.scale];
+  });
+}
+
+/**
+ * Normalise a whole recording. After this, a right-handed and a left-handed
+ * signer, near or far from the camera, produce comparable numbers.
+ *
+ * Note on mirroring: MediaPipe labels hands from the person's point of view
+ * regardless of whether the image was mirrored, but x coordinates are flipped
+ * in a mirrored image. We undo mirroring so x always increases toward the
+ * signer's LEFT side (as seen in an unmirrored camera image).
+ */
+export function normalizeRecording(rec: SignRecording): NormFrame[] {
+  const bf = medianBodyFrame(rec.frames);
+  if (!bf) return [];
+  const left = rec.handedness === 'left';
+  // flip if exactly one of (mirrored, left-handed) is true
+  const flipX = rec.mirrored !== left;
+  return rec.frames.map((f) => ({
+    t: f.t,
+    pose: normPoints(f.pose, bf, flipX),
+    dom: normPoints(left ? f.lh : f.rh, bf, flipX),
+    nondom: normPoints(left ? f.rh : f.lh, bf, flipX),
+  }));
+}
+
+/** Per-frame motion energy of the dominant wrist (pose wrist used if hand missing). */
+export function motionEnergy(frames: NormFrame[]): number[] {
+  const wrist = (f: NormFrame): Point3 | null => f.dom?.[0] ?? null;
+  return frames.map((f, i) => {
+    if (i === 0) return 0;
+    const a = wrist(frames[i - 1]);
+    const b = wrist(f);
+    return a && b ? dist(a, b) : 0;
+  });
+}
+
+/**
+ * Drop idle frames at the start and end: keep from the first frame where the
+ * dominant hand is visible and moving to the last such frame (plus padding).
+ */
+export function trimIdle(frames: NormFrame[], threshold = 0.02, pad = 3): NormFrame[] {
+  const e = motionEnergy(frames);
+  const active = frames.map((f, i) => !!f.dom && e[i] > threshold);
+  const first = active.indexOf(true);
+  const last = active.lastIndexOf(true);
+  if (first < 0) return frames.filter((f) => !!f.dom);
+  return frames.slice(Math.max(0, first - pad), Math.min(frames.length, last + pad + 1));
+}
