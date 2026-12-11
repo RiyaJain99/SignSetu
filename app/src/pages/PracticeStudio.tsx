@@ -2,7 +2,9 @@ import { useEffect, useRef, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useMode } from '../components/mode';
 import { IMG } from '../data/images';
-import { LESSONS, lessonById, type Lesson } from '../data/lessons';
+import { loadReference, slug, useCatalog, type SignEntry } from '../data/catalog';
+import SignVisual from '../components/SignVisual';
+import ReferencePlayer from '../components/ReferencePlayer';
 import { assess, type Feedback } from '../assess';
 import { recordAttempt } from '../lib/progress';
 import type { SignRecording } from '../lib/types';
@@ -16,33 +18,45 @@ const BTN_PRIMARY =
 const BTN_SECONDARY =
   'inline-flex items-center justify-center gap-gutter-sm bg-paper-parchment text-ink-coffee border-2 border-ink-coffee px-gutter-lg py-gutter-md rounded-none font-label hover:bg-paper-ochre focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change';
 
-const refCache = new Map<string, Promise<SignRecording | null>>();
-function loadReference(id: string) {
-  if (!refCache.has(id)) {
-    refCache.set(
-      id,
-      fetch(`${import.meta.env.BASE_URL}references/${id}.json`)
-        .then((r) => (r.ok ? (r.json() as Promise<SignRecording>) : null))
-        .catch(() => null),
-    );
-  }
-  return refCache.get(id)!;
+/** Coaching text: hand-written lesson if there is one, otherwise generic guidance for any sign. */
+function contentFor(sign: SignEntry) {
+  const l = sign.lesson;
+  return {
+    title: sign.en,
+    category: sign.category.toUpperCase(),
+    heroTitle: l?.heroTitle ?? sign.en,
+    note: l?.note ?? `Watch the moving guide, then sign ${sign.en} in the mirror. The check looks at where your hand is, which way your palm faces and how it moves.`,
+    tip: l?.tip ?? 'Gentle Tip: Keep your face, chest and both hands inside the mirror',
+    handTip: l?.handTip ?? 'Check two things: (1) Your hand starts where the guide starts, (2) It finishes where the guide finishes.',
+    breakdownTitle: l?.breakdownTitle ?? `How to Sign ${sign.en}`,
+    step1: l?.step1 ?? 'Watch the guide twice: first notice where the hand starts, then where it ends.',
+    step2: l?.step2 ?? 'Sign slowly in the mirror. The check gives you one thing to fix at a time.',
+    parentNote: l?.parentNote ?? `Parent note: Use ${sign.en} in a real moment today so your child sees it in context.`,
+    short: l?.short ?? sign.category,
+  };
 }
 
 /** Practice Studio: the team's design, with the circular "live mirror" wired to the camera + assessors. */
 export default function PracticeStudio() {
   const [params] = useSearchParams();
-  const lesson = lessonById(params.get('sign'));
+  const catalog = useCatalog();
+  if (!catalog) return <section className="bg-paper-peach px-gutter-lg py-section font-label text-label-lg">Loading signs…</section>;
+  const want = slug(params.get('sign') ?? '');
+  const sign = catalog.find((s) => s.id === want || slug(s.en) === want || s.lesson?.id === want) ?? catalog.find((s) => s.lesson) ?? catalog[0];
   // keyed by sign so switching signs resets the camera and feedback
-  return <Studio key={lesson.id} lesson={lesson} />;
+  return <Studio key={sign.id} sign={sign} catalog={catalog} />;
 }
 
-function Studio({ lesson }: { lesson: Lesson }) {
+function Studio({ sign, catalog }: { sign: SignEntry; catalog: SignEntry[] }) {
+  const lesson = contentFor(sign);
   const { mode } = useMode();
   const navigate = useNavigate();
-  const idx = LESSONS.indexOf(lesson);
-  const next = LESSONS[(idx + 1) % LESSONS.length];
-  const order = `${String(idx + 1).padStart(2, '0')} OF ${String(LESSONS.length).padStart(2, '0')}`;
+  const group = catalog.filter((s) => s.category === sign.category);
+  const idx = group.indexOf(sign);
+  const next = group[(idx + 1) % group.length];
+  const order = `${String(idx + 1).padStart(2, '0')} OF ${String(group.length).padStart(2, '0')}`;
+  // the next few signs in this category, for the picker
+  const upcoming = Array.from({ length: Math.min(8, group.length) }, (_, i) => group[(idx + i) % group.length]);
 
   const [phase, setPhase] = useState<Phase>('idle');
   const [count, setCount] = useState(3);
@@ -77,16 +91,16 @@ function Studio({ lesson }: { lesson: Lesson }) {
     setPhase('recording');
     const frames = await record(RECORD_MS);
     setPhase('checking');
-    const reference = await loadReference(lesson.id);
-    const attempt: SignRecording = { schema: 1, gloss: lesson.id, kind: 'attempt', source: 'webcam', handedness: 'right', mirrored: false, fps: 30, frames };
+    const reference = await loadReference(sign.id);
+    const attempt: SignRecording = { schema: 1, gloss: sign.id, kind: 'attempt', source: 'webcam', handedness: 'right', mirrored: false, fps: 30, frames };
     if (!reference) {
-      setMessage(`Reference for ${lesson.title} isn't added yet (needs public/references/${lesson.id}.json). Your attempt was captured: ${frames.length} frames.`);
+      setMessage(`Reference for ${sign.en} isn't added yet (needs public/references/${sign.id}.json). Your attempt was captured: ${frames.length} frames.`);
       setPhase('result');
       return;
     }
     const fb = assess(attempt, reference);
     setFeedback(fb);
-    recordAttempt(lesson.id, fb.passed);
+    recordAttempt(sign.id, fb.passed);
     setPhase('result');
   };
 
@@ -203,10 +217,10 @@ function Studio({ lesson }: { lesson: Lesson }) {
 
             <div className="absolute -bottom-2 right-2 md:right-6 w-[180px] md:w-[210px] bg-paper-parchment p-gutter-sm pb-gutter-md rotate-3 shadow-[0_10px_24px_rgba(37,25,22,0.18)]">
               <div className="aspect-square overflow-hidden bg-paper-ochre">
-                <img src={lesson.img} alt={`Reference Indian Sign Language gesture for ${lesson.title}`} className="w-full h-full object-cover" />
+                <SignVisual sign={sign} preferGuide />
               </div>
               <div className="pt-gutter-sm flex items-center justify-between gap-gutter-xs">
-                <span className="font-label text-label-sm text-ink-coffee">TARGET: {lesson.title.toUpperCase()}</span>
+                <span className="font-label text-label-sm text-ink-coffee">TARGET: {sign.en.toUpperCase()}</span>
                 <span className="inline-block w-2 h-2 rounded-full bg-accent" aria-hidden="true" />
               </div>
             </div>
@@ -241,22 +255,22 @@ function Studio({ lesson }: { lesson: Lesson }) {
               <p className="font-body text-body-md text-ink-coffee">{lesson.parentNote}</p>
             </div>
             <button type="button" onClick={() => pick(next.id)} className={BTN_PRIMARY}>
-              <span className="font-label text-label-lg">Next Sign: {next.title}</span>
+              <span className="font-label text-label-lg">Next Sign: {next.en}</span>
             </button>
           </div>
 
           <div className="lg:col-span-6 flex flex-col items-end gap-gutter-lg">
             <div className="w-full max-w-md aspect-[4/3] overflow-hidden blob-cut bg-paper-ochre">
-              <img src={lesson.img} alt={`Detailed hand posture for ${lesson.title}`} className="w-full h-full object-cover" />
+              {sign.lesson ? <SignVisual sign={sign} /> : <ReferencePlayer id={sign.id} className="w-full h-full" />}
             </div>
             <div className="flex items-center gap-gutter-md bg-paper-ochre p-gutter-sm -rotate-1 shadow-[0_8px_20px_rgba(37,25,22,0.12)]">
               <div className="w-24 h-24 overflow-hidden shrink-0">
-                <img src={next.img} alt={`${next.title} sign thumbnail`} className="w-full h-full object-cover" />
+                <SignVisual sign={next} still />
               </div>
               <div className="pr-gutter-sm max-w-[220px]">
                 <span className="font-label text-label-sm text-light-primary block">COMPARE SIGN</span>
                 <p className="font-body text-body-md text-ink-coffee">
-                  {next.title}: {next.short.toLowerCase()}.
+                  Next up: {next.en}{next.lesson ? ` (${next.lesson.short.toLowerCase()})` : ''}.
                 </p>
               </div>
             </div>
@@ -266,7 +280,7 @@ function Studio({ lesson }: { lesson: Lesson }) {
 
       <div className="bg-paper-ochre text-ink-coffee border-y border-ink-coffee/20 px-gutter-lg md:px-page-margin py-gutter-sm">
         <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-gutter-sm">
-          <span className="font-label text-label-sm">EVERYDAY FAMILY SIGNS · LESSON 01</span>
+          <span className="font-label text-label-sm">{sign.category.toUpperCase()} · {group.length} SIGNS</span>
           <span className="font-label text-label-sm">SELECT ANY SIGN TO PRACTICE</span>
         </div>
       </div>
@@ -278,8 +292,8 @@ function Studio({ lesson }: { lesson: Lesson }) {
             <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-ink-coffee">Practice Next</h2>
             <p className="font-body text-body-md text-light-on-surface-variant">Tap a cut-paper sign below to load it into the Practice Mirror.</p>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 items-stretch gap-gutter-xl">
-            {LESSONS.map((l, i) => {
+          <div className="grid grid-cols-2 lg:grid-cols-4 items-stretch gap-gutter-xl">
+            {upcoming.map((l, i) => {
               const round = i % 2 === 0;
               const tilt = ['group-hover:-rotate-2', 'rotate-2 group-hover:rotate-0', 'group-hover:rotate-2', '-rotate-2 group-hover:rotate-0'][i % 4];
               return (
@@ -287,7 +301,7 @@ function Studio({ lesson }: { lesson: Lesson }) {
                   key={l.id}
                   type="button"
                   onClick={() => pick(l.id)}
-                  aria-current={l.id === lesson.id}
+                  aria-current={l.id === sign.id}
                   className="group text-left flex flex-col items-start gap-gutter-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-light-primary"
                 >
                   <div
@@ -295,13 +309,13 @@ function Studio({ lesson }: { lesson: Lesson }) {
                       round ? 'rounded-full border-4 border-paper-parchment' : 'bg-paper-parchment p-gutter-xs'
                     }`}
                   >
-                    <img src={l.img} alt={`${l.title} ISL sign`} className="w-full h-full object-cover" />
+                    <SignVisual sign={l} still />
                   </div>
                   <div className="flex flex-col gap-gutter-xs">
-                    <span className={`font-title text-title-md text-ink-coffee group-hover:underline decoration-accent decoration-2 underline-offset-4 ${l.id === lesson.id ? 'underline' : ''}`}>
-                      {String(i + 1).padStart(2, '0')} · {l.title}
+                    <span className={`font-title text-title-md text-ink-coffee group-hover:underline decoration-accent decoration-2 underline-offset-4 ${l.id === sign.id ? 'underline' : ''}`}>
+                      {String(((idx + i) % group.length) + 1).padStart(2, '0')} · {l.en}
                     </span>
-                    <span className="font-body text-body-md text-light-on-surface-variant">{l.short}</span>
+                    <span className="font-body text-body-md text-light-on-surface-variant">{l.lesson?.short ?? (l.hasReference ? 'Moving guide available' : 'Guide coming soon')}</span>
                   </div>
                 </button>
               );

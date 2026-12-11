@@ -4,11 +4,11 @@ import { useMode } from './mode';
 import { useProgress } from '../lib/progress';
 
 const LINKS = [
+  { to: '/learn', label: 'Learn' },
   { to: '/practice', label: 'Practice Studio' },
-  { to: '/lessons', label: 'Family Lessons' },
   { to: '/dictionary', label: 'Sign Dictionary' },
+  { to: '/progress', label: 'Progress' },
   { to: '/guide', label: 'Parent Guide' },
-  { to: '/milestones', label: 'Milestones' },
 ];
 
 
@@ -34,7 +34,7 @@ export default function Layout() {
     <div className="min-h-screen flex flex-col bg-paper-peach text-ink-coffee font-body antialiased">
       <header ref={header} className="sticky top-0 z-50 bg-paper-parchment border-b border-ink-coffee/15 px-gutter-lg md:px-page-margin py-gutter-md">
         <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-gutter-md">
-          <NavLink to="/practice" className="inline-flex items-center gap-gutter-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+          <NavLink to="/learn" className="inline-flex items-center gap-gutter-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
             <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true" className="shrink-0">
               <circle cx="16" cy="16" r="15" fill="#C84B31" />
               <path d="M11 19V11.5C11 10.67 11.67 10 12.5 10C13.33 10 14 10.67 14 11.5V16M14 15V9.5C14 8.67 14.67 8 15.5 8C16.33 8 17 8.67 17 9.5V15.5M17 15V10.5C17 9.67 17.67 9 18.5 9C19.33 9 20 9.67 20 10.5V17.5C20 21.09 17.5 23.5 14.5 23.5C12.2 23.5 10.5 22 9.5 19.5L8.2 16.8C7.85 16.05 8.15 15.15 8.9 14.8C9.65 14.45 10.5 14.75 10.85 15.5L11 19Z" stroke="#FBF6EE" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
@@ -59,7 +59,7 @@ export default function Layout() {
                   <>
                     {isActive && <span aria-hidden="true" className="inline-block w-2.5 h-2.5 bg-accent rounded-full" />}
                     <span>{l.label}</span>
-                    {l.to === '/milestones' && mastered > 0 && (
+                    {l.to === '/progress' && mastered > 0 && (
                       <span role="status" aria-label={`${mastered} signs mastered`} className="inline-flex items-center justify-center min-w-6 h-6 px-gutter-sm bg-light-primary text-light-on-primary rounded-full font-label">
                         <span className="font-label text-label-sm">{mastered}</span>
                       </span>

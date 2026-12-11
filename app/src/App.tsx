@@ -2,8 +2,8 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import Layout from './components/Layout';
 import { ModeProvider } from './components/mode';
 import Capture from './pages/Capture';
-import FamilyLessons from './pages/FamilyLessons';
-import Milestones from './pages/Milestones';
+import Learn from './pages/Learn';
+import Progress from './pages/Progress';
 import ParentGuide from './pages/ParentGuide';
 import PracticeStudio from './pages/PracticeStudio';
 import SignDictionary from './pages/SignDictionary';
@@ -14,12 +14,14 @@ export default function App() {
       <BrowserRouter>
         <Routes>
           <Route element={<Layout />}>
-            <Route path="/" element={<Navigate to="/practice" replace />} />
+            <Route path="/" element={<Navigate to="/learn" replace />} />
             <Route path="/practice" element={<PracticeStudio />} />
-            <Route path="/lessons" element={<FamilyLessons />} />
+            <Route path="/learn" element={<Learn />} />
+            <Route path="/lessons" element={<Navigate to="/learn" replace />} />
             <Route path="/dictionary" element={<SignDictionary />} />
             <Route path="/guide" element={<ParentGuide />} />
-            <Route path="/milestones" element={<Milestones />} />
+            <Route path="/progress" element={<Progress />} />
+            <Route path="/milestones" element={<Navigate to="/progress" replace />} />
             {/* developer tool: record attempts / tuning clips as landmark JSON */}
             <Route path="/capture" element={<Capture />} />
           </Route>

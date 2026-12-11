@@ -21,7 +21,21 @@ export default defineConfig({
         icons: [{ src: 'favicon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' }],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,svg,json,woff2}'],
+        globPatterns: ['**/*.{js,css,html,svg,woff2}'],
+        globIgnores: ['references/**'],
+        // sign references (hundreds of JSON files) are cached as they are used, not upfront
+        runtimeCaching: [
+          {
+            urlPattern: ({ url }) => url.pathname.includes('/references/'),
+            handler: 'StaleWhileRevalidate',
+            options: { cacheName: 'sign-references', expiration: { maxEntries: 600 } },
+          },
+          {
+            urlPattern: ({ url }) => url.hostname === 'storage.googleapis.com',
+            handler: 'CacheFirst',
+            options: { cacheName: 'mediapipe-model', expiration: { maxEntries: 2 } },
+          },
+        ],
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
       },
     }),

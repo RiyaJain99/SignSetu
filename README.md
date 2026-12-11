@@ -37,6 +37,20 @@ python tools/extract_landmarks.py path/to/videos/ --out app/public/references
 
 On Linux servers without a display you may need `libegl1` and `libgles2`.
 
+## Add the full ISL vocabulary (INCLUDE dataset)
+
+INCLUDE is 57 GB, so it is processed in Google Colab, not on a laptop:
+
+1. Open `tools/colab/include_to_landmarks.ipynb` in [Google Colab](https://colab.research.google.com) (File → Upload notebook).
+2. Runtime → Run all, allow Google Drive access. It downloads one category zip at a time, extracts
+   landmarks for 3 videos per word, deletes the zip, and saves progress to Drive. If Colab disconnects, Run all again: it resumes.
+   Tip: first set `ONLY_CATEGORIES = ['Greetings']` to test quickly.
+3. Download `MyDrive/signsetu_include/signsetu_references.zip`, unzip it into `app/public/references/`
+   (it contains `index.json` + one JSON per sign), commit and push.
+
+The app reads `references/index.json`, so Learn, Dictionary and Practice automatically cover every sign.
+Hand-written lessons in `app/src/data/lessons.ts` add illustrations and coaching text on top.
+
 ## Status
 
 - [x] Day 1: app scaffold, live skeleton capture with countdown + JSON export, shared landmark schema,
