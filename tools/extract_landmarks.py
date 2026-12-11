@@ -37,7 +37,7 @@ def ensure_model() -> Path:
     return MODEL_PATH
 
 
-def _pts(lms) -> list[list[float]] | None:
+def _pts(lms, keep: int | None = None, nd: int = 4) -> list[list[float]] | None:
     """Handle both list-of-landmarks and list-of-lists result shapes."""
     if not lms:
         return None
@@ -45,10 +45,15 @@ def _pts(lms) -> list[list[float]] | None:
         lms = lms[0]
         if not lms:
             return None
-    return [[round(l.x, 5), round(l.y, 5), round(l.z, 5)] for l in lms]
+    if keep:
+        lms = lms[:keep]
+    return [[round(l.x, nd), round(l.y, nd), round(l.z, nd)] for l in lms]
 
 
-def extract(video: Path, gloss: str, handedness: str, mirrored: bool, source: str | None) -> dict:
+def extract(video: Path, gloss: str, handedness: str, mirrored: bool, source: str | None,
+            max_width: int | None = None, compact: bool = False) -> dict:
+    """compact=True keeps upper-body pose only (0-24) and 3 decimals: ~3x smaller files for the app."""
+    keep, nd = (25, 3) if compact else (None, 4)
     options = vision.HolisticLandmarkerOptions(
         base_options=BaseOptions(model_asset_path=str(ensure_model())),
         running_mode=vision.RunningMode.VIDEO,
@@ -66,15 +71,18 @@ def extract(video: Path, gloss: str, handedness: str, mirrored: bool, source: st
                 break
             if mirrored:
                 bgr = cv2.flip(bgr, 1)
+            if max_width and bgr.shape[1] > max_width:
+                h, w = bgr.shape[:2]
+                bgr = cv2.resize(bgr, (max_width, int(h * max_width / w)))
             rgb = cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB)
             t_ms = int(idx * 1000 / fps)
             res = lm.detect_for_video(mp.Image(image_format=mp.ImageFormat.SRGB, data=rgb), t_ms)
             frames.append(
                 {
                     "t": t_ms,
-                    "pose": _pts(res.pose_landmarks),
-                    "lh": _pts(res.left_hand_landmarks),
-                    "rh": _pts(res.right_hand_landmarks),
+                    "pose": _pts(res.pose_landmarks, keep, nd),
+                    "lh": _pts(res.left_hand_landmarks, None, nd),
+                    "rh": _pts(res.right_hand_landmarks, None, nd),
                 }
             )
             idx += 1
