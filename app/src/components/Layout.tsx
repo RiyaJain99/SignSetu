@@ -1,4 +1,5 @@
-import { NavLink, Outlet } from 'react-router-dom';
+import { useEffect, useRef } from 'react';
+import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import { useMode } from './mode';
 import { useProgress } from '../lib/progress';
 
@@ -14,9 +15,24 @@ const LINKS = [
 export default function Layout() {
   const { mode, setMode } = useMode();
   const { mastered } = useProgress();
+  const header = useRef<HTMLElement>(null);
+  const { pathname } = useLocation();
+
+  // expose the header height so each band can fill the rest of the screen
+  useEffect(() => {
+    const el = header.current!;
+    const ro = new ResizeObserver(() => document.documentElement.style.setProperty('--hdr', `${el.offsetHeight}px`));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
+  // new page: start at the top
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
   return (
     <div className="min-h-screen flex flex-col bg-paper-peach text-ink-coffee font-body antialiased">
-      <header className="bg-paper-parchment border-b border-ink-coffee/15 px-gutter-lg md:px-page-margin py-gutter-md">
+      <header ref={header} className="sticky top-0 z-50 bg-paper-parchment border-b border-ink-coffee/15 px-gutter-lg md:px-page-margin py-gutter-md">
         <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-gutter-md">
           <NavLink to="/practice" className="inline-flex items-center gap-gutter-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
             <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true" className="shrink-0">

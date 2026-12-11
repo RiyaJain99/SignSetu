@@ -194,3 +194,20 @@ body { margin: 0; background: var(--color-paper-peach); }
 .card { padding: 16px; background: var(--color-paper-parchment); font-family: var(--font-body); }
 /* never show alt text over the layout if an image fails to load */
 img { color: transparent; }
+
+/* Full-screen "slides": each band fills the viewport under the sticky header,
+   leaving room for the thin section bar that introduces the next band. */
+:root { --hdr: 77px; --bar: 34px; }
+@media (min-width: 768px) {
+  html { scroll-snap-type: y proximity; }
+  main > section {
+    min-height: calc(100svh - var(--hdr) - var(--bar));
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    scroll-snap-align: start;
+    scroll-margin-top: var(--hdr);
+  }
+  main > section > * { width: 100%; }
+  main > section:last-child { min-height: calc(100svh - var(--hdr)); }
+}
