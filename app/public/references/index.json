@@ -1,1 +1,432 @@
-{"source": "none yet: run tools/colab/include_to_landmarks.ipynb", "signs": []}
+{
+ "source": "ISL video dataset (Kaggle)",
+ "signs": [
+  {
+   "id": "bear",
+   "en": "Bear",
+   "category": "Animals & Birds",
+   "clips": 3,
+   "quality": 0.99
+  },
+  {
+   "id": "crocodile",
+   "en": "Crocodile",
+   "category": "Animals & Birds",
+   "clips": 3,
+   "quality": 0.99
+  },
+  {
+   "id": "deer",
+   "en": "Deer",
+   "category": "Animals & Birds",
+   "clips": 3,
+   "quality": 1.0
+  },
+  {
+   "id": "elephant",
+   "en": "Elephant",
+   "category": "Animals & Birds",
+   "clips": 3,
+   "quality": 0.85
+  },
+  {
+   "id": "giraffe",
+   "en": "Giraffe",
+   "category": "Animals & Birds",
+   "clips": 3,
+   "quality": 1.0
+  },
+  {
+   "id": "lion",
+   "en": "Lion",
+   "category": "Animals & Birds",
+   "clips": 3,
+   "quality": 0.99
+  },
+  {
+   "id": "monkey",
+   "en": "Monkey",
+   "category": "Animals & Birds",
+   "clips": 3,
+   "quality": 1.0
+  },
+  {
+   "id": "peacock",
+   "en": "Peacock",
+   "category": "Animals & Birds",
+   "clips": 3,
+   "quality": 1.0
+  },
+  {
+   "id": "pigeon",
+   "en": "Pigeon",
+   "category": "Animals & Birds",
+   "clips": 3,
+   "quality": 1.0
+  },
+  {
+   "id": "sparrow",
+   "en": "Sparrow",
+   "category": "Animals & Birds",
+   "clips": 3,
+   "quality": 1.0
+  },
+  {
+   "id": "tiger",
+   "en": "Tiger",
+   "category": "Animals & Birds",
+   "clips": 3,
+   "quality": 1.0
+  },
+  {
+   "id": "turtle",
+   "en": "Turtle",
+   "category": "Animals & Birds",
+   "clips": 3,
+   "quality": 0.99
+  },
+  {
+   "id": "break",
+   "en": "Break",
+   "category": "Everyday Words",
+   "clips": 3,
+   "quality": 1.0
+  },
+  {
+   "id": "budget",
+   "en": "Budget",
+   "category": "Everyday Words",
+   "clips": 3,
+   "quality": 1.0
+  },
+  {
+   "id": "clean",
+   "en": "Clean",
+   "category": "Everyday Words",
+   "clips": 3,
+   "quality": 1.0
+  },
+  {
+   "id": "close",
+   "en": "Close",
+   "category": "Everyday Words",
+   "clips": 3,
+   "quality": 1.0
+  },
+  {
+   "id": "come",
+   "en": "Come",
+   "category": "Everyday Words",
+   "clips": 3,
+   "quality": 0.99
+  },
+  {
+   "id": "cook",
+   "en": "Cook",
+   "category": "Everyday Words",
+   "clips": 3,
+   "quality": 1.0
+  },
+  {
+   "id": "exam",
+   "en": "Exam",
+   "category": "Everyday Words",
+   "clips": 3,
+   "quality": 1.0
+  },
+  {
+   "id": "fedup",
+   "en": "Fedup",
+   "category": "Everyday Words",
+   "clips": 3,
+   "quality": 1.0
+  },
+  {
+   "id": "fever",
+   "en": "Fever",
+   "category": "Everyday Words",
+   "clips": 3,
+   "quality": 1.0
+  },
+  {
+   "id": "give",
+   "en": "Give",
+   "category": "Everyday Words",
+   "clips": 3,
+   "quality": 1.0
+  },
+  {
+   "id": "good-morning",
+   "en": "Good Morning",
+   "category": "Everyday Words",
+   "clips": 3,
+   "quality": 0.99
+  },
+  {
+   "id": "good-afternoon",
+   "en": "Good afternoon",
+   "category": "Everyday Words",
+   "clips": 3,
+   "quality": 1.0
+  },
+  {
+   "id": "hello",
+   "en": "Hello",
+   "category": "Everyday Words",
+   "clips": 3,
+   "quality": 0.98
+  },
+  {
+   "id": "hug",
+   "en": "Hug",
+   "category": "Everyday Words",
+   "clips": 3,
+   "quality": 0.99
+  },
+  {
+   "id": "interview",
+   "en": "Interview",
+   "category": "Everyday Words",
+   "clips": 3,
+   "quality": 1.0
+  },
+  {
+   "id": "jump",
+   "en": "Jump",
+   "category": "Everyday Words",
+   "clips": 3,
+   "quality": 1.0
+  },
+  {
+   "id": "karnataka",
+   "en": "Karnataka",
+   "category": "Everyday Words",
+   "clips": 3,
+   "quality": 0.99
+  },
+  {
+   "id": "key",
+   "en": "Key",
+   "category": "Everyday Words",
+   "clips": 3,
+   "quality": 1.0
+  },
+  {
+   "id": "knife",
+   "en": "Knife",
+   "category": "Everyday Words",
+   "clips": 3,
+   "quality": 1.0
+  },
+  {
+   "id": "maths",
+   "en": "Maths",
+   "category": "Everyday Words",
+   "clips": 3,
+   "quality": 1.0
+  },
+  {
+   "id": "maybe",
+   "en": "Maybe",
+   "category": "Everyday Words",
+   "clips": 3,
+   "quality": 0.97
+  },
+  {
+   "id": "pour",
+   "en": "Pour",
+   "category": "Everyday Words",
+   "clips": 3,
+   "quality": 1.0
+  },
+  {
+   "id": "still",
+   "en": "Still",
+   "category": "Everyday Words",
+   "clips": 3,
+   "quality": 1.0
+  },
+  {
+   "id": "switch",
+   "en": "Switch",
+   "category": "Everyday Words",
+   "clips": 3,
+   "quality": 1.0
+  },
+  {
+   "id": "temple",
+   "en": "Temple",
+   "category": "Everyday Words",
+   "clips": 3,
+   "quality": 0.99
+  },
+  {
+   "id": "umbrella",
+   "en": "Umbrella",
+   "category": "Everyday Words",
+   "clips": 3,
+   "quality": 1.0
+  },
+  {
+   "id": "volcano",
+   "en": "Volcano",
+   "category": "Everyday Words",
+   "clips": 3,
+   "quality": 0.99
+  },
+  {
+   "id": "writer",
+   "en": "Writer",
+   "category": "Everyday Words",
+   "clips": 3,
+   "quality": 0.97
+  },
+  {
+   "id": "wrong",
+   "en": "Wrong",
+   "category": "Everyday Words",
+   "clips": 3,
+   "quality": 0.99
+  },
+  {
+   "id": "man",
+   "en": "Man",
+   "category": "Family & People",
+   "clips": 3,
+   "quality": 1.0
+  },
+  {
+   "id": "uncle",
+   "en": "Uncle",
+   "category": "Family & People",
+   "clips": 3,
+   "quality": 1.0
+  },
+  {
+   "id": "wife",
+   "en": "Wife",
+   "category": "Family & People",
+   "clips": 3,
+   "quality": 1.0
+  },
+  {
+   "id": "busy",
+   "en": "Busy",
+   "category": "Feelings",
+   "clips": 3,
+   "quality": 1.0
+  },
+  {
+   "id": "cry",
+   "en": "Cry",
+   "category": "Feelings",
+   "clips": 3,
+   "quality": 1.0
+  },
+  {
+   "id": "injury",
+   "en": "Injury",
+   "category": "Feelings",
+   "clips": 3,
+   "quality": 0.98
+  },
+  {
+   "id": "drink",
+   "en": "Drink",
+   "category": "Food & Drink",
+   "clips": 3,
+   "quality": 1.0
+  },
+  {
+   "id": "tea",
+   "en": "Tea",
+   "category": "Food & Drink",
+   "clips": 3,
+   "quality": 0.99
+  },
+  {
+   "id": "brinjal",
+   "en": "Brinjal",
+   "category": "Fruits & Vegetables",
+   "clips": 3,
+   "quality": 0.99
+  },
+  {
+   "id": "cabbage",
+   "en": "Cabbage",
+   "category": "Fruits & Vegetables",
+   "clips": 3,
+   "quality": 1.0
+  },
+  {
+   "id": "carrot",
+   "en": "Carrot",
+   "category": "Fruits & Vegetables",
+   "clips": 3,
+   "quality": 1.0
+  },
+  {
+   "id": "cauliflower",
+   "en": "Cauliflower",
+   "category": "Fruits & Vegetables",
+   "clips": 3,
+   "quality": 1.0
+  },
+  {
+   "id": "chilli",
+   "en": "Chilli",
+   "category": "Fruits & Vegetables",
+   "clips": 3,
+   "quality": 1.0
+  },
+  {
+   "id": "cucumber",
+   "en": "Cucumber",
+   "category": "Fruits & Vegetables",
+   "clips": 3,
+   "quality": 0.99
+  },
+  {
+   "id": "lemon",
+   "en": "Lemon",
+   "category": "Fruits & Vegetables",
+   "clips": 3,
+   "quality": 1.0
+  },
+  {
+   "id": "onion",
+   "en": "Onion",
+   "category": "Fruits & Vegetables",
+   "clips": 3,
+   "quality": 1.0
+  },
+  {
+   "id": "radish",
+   "en": "Radish",
+   "category": "Fruits & Vegetables",
+   "clips": 3,
+   "quality": 1.0
+  },
+  {
+   "id": "vegetables",
+   "en": "Vegetables",
+   "category": "Fruits & Vegetables",
+   "clips": 3,
+   "quality": 0.99
+  },
+  {
+   "id": "thank-you",
+   "en": "Thank you",
+   "category": "Questions & Phrases",
+   "clips": 3,
+   "quality": 1.0
+  },
+  {
+   "id": "what-is-your-name",
+   "en": "What is your Name",
+   "category": "Questions & Phrases",
+   "clips": 3,
+   "quality": 0.98
+  }
+ ]
+}
