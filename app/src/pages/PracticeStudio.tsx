@@ -9,6 +9,7 @@ import { assess, type Feedback } from '../assess';
 import { recordAttempt } from '../lib/progress';
 import type { SignRecording } from '../lib/types';
 import { useLandmarkStream } from '../lib/useLandmarkStream';
+import { normalizeRecording, trimIdle } from '../lib/normalize';
 
 type Phase = 'idle' | 'camera' | 'countdown' | 'recording' | 'checking' | 'result';
 const RECORD_MS = 3000;
@@ -60,6 +61,7 @@ function Studio({ sign, catalog }: { sign: SignEntry; catalog: SignEntry[] }) {
 
   const [phase, setPhase] = useState<Phase>('idle');
   const [count, setCount] = useState(3);
+  const [recSeconds, setRecSeconds] = useState(3);
   const [feedback, setFeedback] = useState<Feedback | null>(null);
   const [message, setMessage] = useState<string | null>(null);
   const [showTip, setShowTip] = useState(false);
@@ -83,15 +85,22 @@ function Studio({ sign, catalog }: { sign: SignEntry; catalog: SignEntry[] }) {
       if (statusRef.current === 'error' || performance.now() - t0 > 30000) return;
       await new Promise((r) => setTimeout(r, 100));
     }
+    // record about as long as the reference sign takes, plus a little slack
+    const reference = await loadReference(sign.id);
+    let recordMs = RECORD_MS;
+    if (reference) {
+      const active = trimIdle(normalizeRecording(reference));
+      if (active.length > 1) recordMs = Math.min(9000, Math.max(RECORD_MS, active[active.length - 1].t - active[0].t + 1500));
+    }
+    setRecSeconds(Math.round(recordMs / 1000));
     setPhase('countdown');
     for (let n = 3; n > 0; n--) {
       setCount(n);
       await new Promise((r) => setTimeout(r, 1000));
     }
     setPhase('recording');
-    const frames = await record(RECORD_MS);
+    const frames = await record(recordMs);
     setPhase('checking');
-    const reference = await loadReference(sign.id);
     const attempt: SignRecording = { schema: 1, gloss: sign.id, kind: 'attempt', source: 'webcam', handedness: 'right', mirrored: false, fps: 30, frames };
     if (!reference) {
       setMessage(`Reference for ${sign.en} isn't added yet (needs public/references/${sign.id}.json). Your attempt was captured: ${frames.length} frames.`);
@@ -112,7 +121,7 @@ function Studio({ sign, catalog }: { sign: SignEntry; catalog: SignEntry[] }) {
 
   const busy = phase === 'countdown' || phase === 'recording' || phase === 'checking';
   const checkLabel =
-    phase === 'countdown' ? `Get ready… ${count}` : phase === 'recording' ? 'Signing…' : phase === 'checking' ? 'Checking…' : phase === 'result' ? 'Try Again' : 'Check My Sign';
+    phase === 'countdown' ? `Get ready… ${count}` : phase === 'recording' ? `Sign now (${recSeconds} s)…` : phase === 'checking' ? 'Checking…' : phase === 'result' ? 'Try Again' : 'Check My Sign';
 
   return (
     <>
@@ -187,7 +196,12 @@ function Studio({ sign, catalog }: { sign: SignEntry; catalog: SignEntry[] }) {
             </svg>
 
             <div className="relative w-[340px] h-[340px] md:w-[410px] md:h-[410px] rounded-full overflow-hidden border-4 border-paper-parchment shadow-[0_12px_28px_rgba(37,25,22,0.16)] bg-paper-ochre">
-              <img src={IMG[0]} alt="Parent and child practicing Indian Sign Language together" hidden={cameraOn} className="w-full h-full object-cover" />
+              {!cameraOn &&
+                (sign.hasReference ? (
+                  <ReferencePlayer id={sign.id} className="w-full h-full p-8" />
+                ) : (
+                  <img src={IMG[0]} alt="Parent and child practicing Indian Sign Language together" className="w-full h-full object-cover" />
+                ))}
               {/* camera + skeleton, mirrored like a selfie */}
               <video ref={videoRef} hidden={!cameraOn} playsInline muted className="absolute inset-0 w-full h-full object-cover -scale-x-100" />
               <canvas ref={canvasRef} hidden={!cameraOn} className="absolute inset-0 w-full h-full object-cover -scale-x-100 pointer-events-none" />
@@ -201,7 +215,7 @@ function Studio({ sign, catalog }: { sign: SignEntry; catalog: SignEntry[] }) {
 
               <div className="absolute bottom-5 inset-x-0 flex items-center justify-center gap-gutter-sm">
                 <span className={`px-gutter-md py-gutter-xs font-label text-label-sm ${phase === 'recording' ? 'bg-accent text-paper-parchment' : 'bg-ink-coffee text-paper-parchment'}`}>
-                  {phase === 'recording' ? '● RECORDING' : status === 'starting' ? 'LOADING…' : 'LIVE MIRROR'}
+                  {phase === 'recording' ? '● RECORDING' : status === 'starting' ? 'LOADING…' : cameraOn ? 'LIVE MIRROR' : sign.hasReference ? 'MOVING GUIDE' : 'LIVE MIRROR'}
                 </span>
                 <button
                   type="button"

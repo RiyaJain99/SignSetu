@@ -1,4 +1,7 @@
-import { normalizeRecording, trimIdle } from '../lib/normalize';
+import { normalizeRecording, trimIdle, type NormFrame } from '../lib/normalize';
+import type { Point3 } from '../lib/types';
+import { domFrames, palmCenter } from './geometry';
+import { MOVE, pathLength } from './movement';
 import type { SignRecording } from '../lib/types';
 import { assessLocation } from './location';
 import { assessMovement } from './movement';
@@ -26,7 +29,27 @@ const LABEL: Record<AssessResult['param'], string> = {
 /** Order in which errors are reported: fix where the hand is before how it moves. */
 const PRIORITY: AssessResult['param'][] = ['location', 'handshape', 'orientation', 'movement'];
 
+const flip = (pts: Point3[] | null) => pts?.map((p) => [-p[0], p[1], p[2]] as Point3) ?? null;
+/** View the recording from the other hand: non-dominant becomes "dom", mirrored into the right-hand layout. */
+export function swapHands(frames: NormFrame[]): NormFrame[] {
+  return frames.map((f) => ({ t: f.t, pose: flip(f.pose), dom: flip(f.nondom), nondom: flip(f.dom) }));
+}
+
+/** A sign is two-handed if the reference's other hand is visible most of the time and either moves or is raised. */
+export function isTwoHanded(ref: NormFrame[]): boolean {
+  const vis = ref.filter((f) => f.nondom).length / Math.max(1, ref.length);
+  if (vis < 0.6) return false;
+  const other = domFrames(swapHands(ref)).map((x) => palmCenter(x.h));
+  const raised = other.length > 0 && other.filter((p) => p[1] < 0.9).length / other.length > 0.5; // above the waist
+  return raised || pathLength(other) > MOVE.STATIC * 2;
+}
+
 export function tipFor(r: AssessResult): string {
+  const t = tipText(r);
+  return r.hand === 'other' ? `Your other hand: ${t.charAt(0).toLowerCase()}${t.slice(1)}` : t;
+}
+
+function tipText(r: AssessResult): string {
   if (r.code === 'no-hand' || r.code === 'no-body') return 'Step back so your face, chest and both hands are in the mirror.';
   switch (r.param) {
     case 'location':
@@ -49,9 +72,14 @@ export function tipFor(r: AssessResult): string {
 export function assess(attempt: SignRecording, reference: SignRecording): Feedback {
   const a = trimIdle(normalizeRecording(attempt));
   const r = trimIdle(normalizeRecording(reference));
-  const results = [assessLocation(a, r), assessOrientation(a, r), assessMovement(a, r)];
+  const results: AssessResult[] = [assessLocation(a, r), assessOrientation(a, r), assessMovement(a, r)].map((x) => ({ ...x, hand: 'main' as const }));
+  if (isTwoHanded(r)) {
+    const a2 = swapHands(a);
+    const r2 = swapHands(r);
+    for (const x of [assessLocation(a2, r2), assessOrientation(a2, r2), assessMovement(a2, r2)]) results.push({ ...x, hand: 'other', detail: `other hand: ${x.detail}` });
+  }
   const failed = results.filter((x) => !x.ok).sort((x, y) => PRIORITY.indexOf(x.param) - PRIORITY.indexOf(y.param));
-  const summary = results.map((x) => `${LABEL[x.param]} ${x.ok ? 'correct' : x.detail.split(' (')[0]}`).join(', ');
+  const summary = results.map((x) => `${x.hand === 'other' ? 'other hand ' : ''}${LABEL[x.param]} ${x.ok ? 'correct' : x.detail.split(' (')[0]}`).join(', ');
   return {
     results,
     passed: failed.length === 0,

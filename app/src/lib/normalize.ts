@@ -78,13 +78,26 @@ export function normalizeRecording(rec: SignRecording): NormFrame[] {
   }));
 }
 
-/** Per-frame motion energy of the dominant wrist (pose wrist used if hand missing). */
-export function motionEnergy(frames: NormFrame[]): number[] {
-  const wrist = (f: NormFrame): Point3 | null => f.dom?.[0] ?? null;
-  return frames.map((f, i) => {
-    if (i === 0) return 0;
-    const a = wrist(frames[i - 1]);
-    const b = wrist(f);
+/**
+ * Per-frame motion energy of the dominant wrist. The wrist track is smoothed
+ * (moving average over `win` frames) first, so landmark jitter from a webcam
+ * is not mistaken for movement.
+ */
+export function motionEnergy(frames: NormFrame[], win = 5): number[] {
+  const w = frames.map((f) => f.dom?.[0] ?? null);
+  const smooth = w.map((p, i) => {
+    if (!p) return null;
+    let n = 0;
+    const s: Point3 = [0, 0, 0];
+    for (let j = Math.max(0, i - (win >> 1)); j <= Math.min(w.length - 1, i + (win >> 1)); j++) {
+      const q = w[j];
+      if (!q) continue;
+      s[0] += q[0]; s[1] += q[1]; s[2] += q[2]; n++;
+    }
+    return [s[0] / n, s[1] / n, s[2] / n] as Point3;
+  });
+  return smooth.map((b, i) => {
+    const a = i > 0 ? smooth[i - 1] : null;
     return a && b ? dist(a, b) : 0;
   });
 }

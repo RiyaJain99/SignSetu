@@ -12,6 +12,8 @@ export interface AssessResult {
   /** human-readable detail (English), e.g. "expected chin, got chest" */
   detail: string;
   /** what the reference does / what the learner did (labels), for tips */
+  /** 'other' when the result is about the non-dominant hand (two-handed signs) */
+  hand?: 'main' | 'other';
   expected?: string;
   actual?: string;
 }
