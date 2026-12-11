@@ -1,29 +1,194 @@
-/* Minimal placeholder styles: will be replaced by the team's UI designs. */
-:root {
-  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans Devanagari', sans-serif;
-  color: #e2e8f0;
-  background: #0f172a;
-  color-scheme: dark;
+@import "tailwindcss";
+@import "@fontsource/alfa-slab-one";
+@import "@fontsource/dm-mono/400.css";
+@import "@fontsource/dm-mono/500.css";
+@import "@fontsource/dm-mono/400-italic.css";
+@import "material-symbols/outlined.css";
+
+/* Design tokens from the team's Stitch design (warm paper / terracotta). */
+@theme {
+  --color-accent: #C84B31;
+  --color-paper-peach: #F5E4D3;
+  --color-paper-parchment: #FBF6EE;
+  --color-paper-ochre: #EEDCC5;
+  --color-ink-coffee: #251916;
+  --color-success: #2D6A4F;
+  --color-on-success: #FFFFFF;
+  --color-warning: #B45309;
+  --color-on-warning: #FFFFFF;
+  --color-light-primary: #A6331B;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #C84B31;
+  --color-light-on-primary-container: #FFFBFF;
+  --color-light-secondary: #8C4D3F;
+  --color-light-on-secondary: #FFFFFF;
+  --color-light-secondary-container: #FEAD9B;
+  --color-light-on-secondary-container: #793E31;
+  --color-light-tertiary: #00647D;
+  --color-light-on-tertiary: #FFFFFF;
+  --color-light-tertiary-container: #007F9D;
+  --color-light-on-tertiary-container: #FAFDFF;
+  --color-light-error: #BA1A1A;
+  --color-light-on-error: #FFFFFF;
+  --color-light-error-container: #FFDAD6;
+  --color-light-on-error-container: #93000A;
+  --color-light-background: #F5E4D3;
+  --color-light-on-background: #251916;
+  --color-light-surface: #FBF6EE;
+  --color-light-surface-dim: #ECD5D0;
+  --color-light-surface-bright: #FFF8F6;
+  --color-light-surface-container-lowest: #FFFFFF;
+  --color-light-surface-container-low: #FFF0EE;
+  --color-light-surface-container: #FFE9E5;
+  --color-light-surface-container-high: #FBE3DE;
+  --color-light-surface-container-highest: #F5DDD9;
+  --color-light-on-surface: #251916;
+  --color-light-surface-variant: #FDDBD4;
+  --color-light-on-surface-variant: #58413C;
+  --color-light-outline: #8C716B;
+  --color-light-outline-variant: #E0BFB9;
+  --color-light-inverse-surface: #3B2D2A;
+  --color-light-inverse-on-surface: #FFEDE9;
+  --color-light-inverse-primary: #FFB4A4;
+  --color-light-shadow: #251916;
+  --color-light-scrim: #251916;
+  --color-dark-primary: #FFB4A4;
+  --color-dark-on-primary: #640D00;
+  --color-dark-primary-container: #C84B31;
+  --color-dark-on-primary-container: #FFFBFF;
+  --color-dark-secondary: #FFB4A4;
+  --color-dark-on-secondary: #532116;
+  --color-dark-secondary-container: #72392C;
+  --color-dark-on-secondary-container: #F4A493;
+  --color-dark-tertiary: #77D2F3;
+  --color-dark-on-tertiary: #003544;
+  --color-dark-tertiary-container: #007F9D;
+  --color-dark-on-tertiary-container: #FAFDFF;
+  --color-dark-error: #FFB4AB;
+  --color-dark-on-error: #690005;
+  --color-dark-error-container: #93000A;
+  --color-dark-on-error-container: #FFDAD6;
+  --color-dark-background: #1C110E;
+  --color-dark-on-background: #F5DDD9;
+  --color-dark-surface: #1C110E;
+  --color-dark-surface-dim: #1C110E;
+  --color-dark-surface-bright: #443633;
+  --color-dark-surface-container-lowest: #160B09;
+  --color-dark-surface-container-low: #251916;
+  --color-dark-surface-container: #291D1A;
+  --color-dark-surface-container-high: #342724;
+  --color-dark-surface-container-highest: #40312E;
+  --color-dark-on-surface: #F5DDD9;
+  --color-dark-surface-variant: #58413C;
+  --color-dark-on-surface-variant: #E0BFB9;
+  --color-dark-outline: #A78A84;
+  --color-dark-outline-variant: #58413C;
+  --color-dark-inverse-surface: #F5DDD9;
+  --color-dark-inverse-on-surface: #3B2D2A;
+  --color-dark-inverse-primary: #AA361E;
+  --color-dark-shadow: #000000;
+  --color-dark-scrim: #000000;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 8px;
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 56px;
+  --spacing-page-margin: 48px;
+  --font-display: "Alfa Slab One", serif;
+  --font-headline: "Alfa Slab One", serif;
+  --font-title: "DM Mono", monospace;
+  --font-body: "DM Mono", monospace;
+  --font-label: "DM Mono", monospace;
+  --ease-state-change: ease-out;
+  --ease-surface-enter: cubic-bezier(0.2, 0, 0, 1);
+  --ease-surface-exit: cubic-bezier(0.3, 0, 1, 1);
+  --text-display-lg: 52px;
+  --text-display-lg--line-height: 56px;
+  --text-display-lg--letter-spacing: -0.5px;
+  --text-display-lg--font-weight: 400;
+  --text-display-lg-mobile: 32px;
+  --text-display-lg-mobile--line-height: 36px;
+  --text-display-lg-mobile--letter-spacing: -0.25px;
+  --text-display-lg-mobile--font-weight: 400;
+  --text-display-md: 38px;
+  --text-display-md--line-height: 42px;
+  --text-display-md--letter-spacing: -0.25px;
+  --text-display-md--font-weight: 400;
+  --text-display-md-mobile: 28px;
+  --text-display-md-mobile--line-height: 32px;
+  --text-display-md-mobile--letter-spacing: 0px;
+  --text-display-md-mobile--font-weight: 400;
+  --text-headline-lg: 34px;
+  --text-headline-lg--line-height: 40px;
+  --text-headline-lg--letter-spacing: -0.25px;
+  --text-headline-lg--font-weight: 400;
+  --text-headline-lg-mobile: 24px;
+  --text-headline-lg-mobile--line-height: 30px;
+  --text-headline-lg-mobile--letter-spacing: 0px;
+  --text-headline-lg-mobile--font-weight: 400;
+  --text-headline-md: 24px;
+  --text-headline-md--line-height: 30px;
+  --text-headline-md--letter-spacing: 0px;
+  --text-headline-md--font-weight: 400;
+  --text-title-lg: 20px;
+  --text-title-lg--line-height: 28px;
+  --text-title-lg--letter-spacing: 0px;
+  --text-title-lg--font-weight: 500;
+  --text-title-md: 16px;
+  --text-title-md--line-height: 24px;
+  --text-title-md--letter-spacing: 0.1px;
+  --text-title-md--font-weight: 500;
+  --text-body-lg: 16px;
+  --text-body-lg--line-height: 26px;
+  --text-body-lg--letter-spacing: 0px;
+  --text-body-lg--font-weight: 400;
+  --text-body-md: 14px;
+  --text-body-md--line-height: 22px;
+  --text-body-md--letter-spacing: 0px;
+  --text-body-md--font-weight: 400;
+  --text-label-lg: 14px;
+  --text-label-lg--line-height: 20px;
+  --text-label-lg--letter-spacing: 0.2px;
+  --text-label-lg--font-weight: 500;
+  --text-label-sm: 12px;
+  --text-label-sm--line-height: 16px;
+  --text-label-sm--letter-spacing: 0.3px;
+  --text-label-sm--font-weight: 500;
 }
-* { box-sizing: border-box; }
-body { margin: 0; }
-a { color: inherit; }
-.nav { display: flex; gap: 1rem; padding: 0.75rem 1rem; border-bottom: 1px solid #1e293b; }
-.nav a { text-decoration: none; opacity: 0.8; }
-.page { max-width: 900px; margin: 0 auto; padding: 1rem; }
-.muted { color: #94a3b8; }
-.error { color: #f87171; }
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 0.75rem; }
-.tile { display: flex; flex-direction: column; gap: 0.25rem; padding: 1rem; border-radius: 12px; background: #1e293b; text-decoration: none; }
-.tile:hover { background: #273449; }
-.controls { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; margin: 0.75rem 0; }
-select, button { font: inherit; padding: 0.5rem 0.75rem; border-radius: 8px; border: 1px solid #334155; background: #1e293b; color: inherit; }
-button { background: #0ea5e9; border-color: #0ea5e9; color: #fff; cursor: pointer; }
-button:disabled { opacity: 0.5; cursor: default; }
-.stage { position: relative; width: 100%; aspect-ratio: 4 / 3; background: #000; border-radius: 12px; overflow: hidden; }
+
+@utility duration-state-change { transition-duration: 120ms; }
+@utility duration-surface-enter { transition-duration: 220ms; }
+@utility duration-surface-exit { transition-duration: 150ms; }
+
+.torn-strip {
+  clip-path: polygon(
+    0% 4%, 7% 0%, 15% 5%, 24% 1%, 33% 4%, 44% 0%, 54% 5%, 65% 1%, 76% 4%, 87% 0%, 95% 4%, 100% 1%,
+    99% 94%, 92% 99%, 82% 95%, 71% 100%, 60% 95%, 48% 99%, 37% 95%, 25% 100%, 14% 95%, 5% 99%, 0% 95%
+  );
+}
+.blob-cut { border-radius: 58% 42% 48% 52% / 44% 54% 46% 56%; }
+.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; overflow: hidden; white-space: nowrap; vertical-align: middle; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--color-paper-peach); }
+
+
+/* Developer capture tool (/capture) */
+.page { max-width: 900px; margin: 0 auto; padding: 24px; }
+.page h1 { font-family: var(--font-display); font-size: 34px; }
+.muted { color: var(--color-light-on-surface-variant); }
+.error { color: var(--color-light-error); }
+.controls { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; margin: 12px 0; font-family: var(--font-label); }
+.controls select, .controls button, .card button { font: inherit; padding: 8px 12px; border: 2px solid var(--color-ink-coffee); background: var(--color-paper-parchment); color: var(--color-ink-coffee); }
+.controls button, .card button { background: var(--color-light-primary); color: #fff; border-color: var(--color-light-primary); cursor: pointer; }
+.controls button:disabled { opacity: 0.5; }
+.stage { position: relative; width: 100%; aspect-ratio: 4 / 3; background: #000; overflow: hidden; }
 .stage video, .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .mirror { transform: scaleX(-1); }
-.badge { position: absolute; top: 12px; left: 12px; padding: 0.25rem 0.6rem; border-radius: 999px; background: rgba(15, 23, 42, 0.8); }
-.badge.big { top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 4rem; padding: 1rem 2rem; }
-.badge.rec { color: #f87171; }
-.card { padding: 1rem; border-radius: 12px; background: #1e293b; }
+.badge { position: absolute; top: 12px; left: 12px; padding: 4px 10px; background: var(--color-ink-coffee); color: var(--color-paper-parchment); font-family: var(--font-label); }
+.badge.big { top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 4rem; padding: 16px 32px; }
+.badge.rec { background: var(--color-accent); }
+.card { padding: 16px; background: var(--color-paper-parchment); font-family: var(--font-body); }
