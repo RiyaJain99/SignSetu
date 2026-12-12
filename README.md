@@ -44,8 +44,10 @@ INCLUDE is 57 GB, so it is processed in Google Colab, not on a laptop:
 2. Runtime → Run all, allow Google Drive access. It downloads one category zip at a time, extracts
    landmarks for 3 videos per word, deletes the zip, and saves progress to Drive. If Colab disconnects, Run all again: it resumes.
    Tip: first set `ONLY_CATEGORIES = ['Greetings']` to test quickly.
-3. Download `MyDrive/signsetu_include/signsetu_references.zip`, unzip it into `app/public/references/`
-   (it contains `index.json` + one JSON per sign), commit and push.
+3. Download `MyDrive/signsetu_include/signsetu_references.zip` and merge it in (do not unzip it over
+   `app/public/references/`, that would replace the existing `index.json`):
+   `python3 tools/merge_include.py ~/Downloads/signsetu_references.zip` (add `--dry-run` to preview). It adds new
+   signs, keeps any id or word you already have, and skips broken files. Then commit and push.
 
 The app reads `references/index.json`, so Learn, Dictionary and Practice automatically cover every sign.
 Hand-written lessons in `app/src/data/lessons.ts` add illustrations and coaching text on top.
