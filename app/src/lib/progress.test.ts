@@ -3,7 +3,7 @@ import { mergeProgress, normalize, stable, type ProgressData } from './progress'
 
 const d = (over: Partial<ProgressData['meta']> = {}, store: ProgressData['store'] = {}): ProgressData => ({
   store,
-  meta: { days: {}, quizzes: [], spells: [], ...over },
+  meta: { days: {}, quizzes: [], spells: [], sentences: [], ...over },
 });
 
 describe('mergeProgress', () => {
@@ -47,5 +47,13 @@ describe('mergeProgress', () => {
 
   it('normalizes a missing cloud copy to empty progress', () => {
     expect(normalize(undefined)).toEqual(d());
+  });
+});
+
+describe('sentence runs', () => {
+  it('are joined when merging two devices', () => {
+    const run = (at: number) => ({ at, english: 'Is the tea hot?', gloss: 'TEA HOT', total: 2, clean: 2, matched: 2, skipped: 0, ms: 1 });
+    const m = mergeProgress(d({ sentences: [run(1)] }), d({ sentences: [run(1), run(2)] }));
+    expect(m.meta.sentences).toHaveLength(2);
   });
 });

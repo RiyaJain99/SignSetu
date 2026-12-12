@@ -11,7 +11,7 @@ function summarize(d: ProgressData) {
   const tried = Object.values(d.store).filter((p) => p.attempts > 0);
   const attempts = tried.reduce((n, p) => n + p.attempts, 0);
   const passes = tried.reduce((n, p) => n + p.passes, 0);
-  const last = Math.max(0, ...tried.map((p) => p.last), ...d.meta.quizzes.map((q) => q.at), ...(d.meta.spells ?? []).map((s) => s.at));
+  const last = Math.max(0, ...tried.map((p) => p.last), ...d.meta.quizzes.map((q) => q.at), ...(d.meta.spells ?? []).map((s) => s.at), ...(d.meta.sentences ?? []).map((s) => s.at));
   return {
     practised: tried.length,
     mastered: tried.filter(isMastered).length,

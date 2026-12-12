@@ -30,6 +30,8 @@ export default function Progress() {
   const earnedCount = allBadges.filter((b) => b.earned).length;
   const spells = meta.spells ?? [];
   const spellClean = spells.filter((r) => r.clean === r.word.replace(/ /g, '').length).length;
+  const sentences = meta.sentences ?? [];
+  const sentenceClean = sentences.filter((r) => r.total > 0 && r.clean === r.total).length;
 
   const stats = [
     { n: practised.length, label: 'SIGNS PRACTISED' },
@@ -221,6 +223,44 @@ export default function Progress() {
                   </li>
                 );
               })}
+            </ul>
+          )}
+        </div>
+      </section>
+
+      <Bar left="SENTENCES" right={`${sentences.length} SENTENCE${sentences.length === 1 ? '' : 'S'} SIGNED`} />
+      <section className="bg-paper-peach px-gutter-lg md:px-page-margin py-section">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+          <div className="lg:col-span-5 flex flex-col items-start gap-gutter-md">
+            <h2 className="font-headline text-headline-md text-ink-coffee">Sentences You Signed</h2>
+            <p className="font-body text-body-md text-light-on-surface-variant max-w-prose">
+              {sentences.length
+                ? `${sentenceClean} of ${sentences.length} signed with every sign right first time. Each sign also counts towards its unit above.`
+                : 'Put signs together in ISL order. Each sign in a sentence also counts towards its unit.'}
+            </p>
+            <div className="flex flex-wrap gap-gutter-sm">
+              <Link to="/sentences" className={sentences.length ? BTN_SECONDARY : BTN_PRIMARY}>
+                <span className="material-symbols-outlined text-title-md" aria-hidden="true">edit_note</span>
+                {sentences.length ? 'Sign Another Sentence' : 'Try the Sentence Builder'}
+              </Link>
+              <Link to="/grammar" className={BTN_SECONDARY}>
+                Grammar Lessons
+              </Link>
+            </div>
+          </div>
+          {sentences.length > 0 && (
+            <ul className="lg:col-span-7 flex flex-col gap-gutter-sm">
+              {[...sentences].reverse().slice(0, 8).map((r) => (
+                <li key={r.at} className="flex flex-wrap items-center justify-between gap-x-gutter-md gap-y-gutter-xs bg-paper-parchment p-gutter-sm">
+                  <span className="flex flex-col">
+                    <span className="font-body text-body-md text-ink-coffee">{r.english}</span>
+                    <span className="font-label text-label-sm text-light-primary">{r.gloss}</span>
+                  </span>
+                  <span className={`font-label text-label-sm ${r.total && r.clean === r.total ? 'text-success' : 'text-light-on-surface-variant'}`}>
+                    {r.matched}/{r.total} · {Math.round(r.ms / 1000)} s · {new Date(r.at).toLocaleDateString(undefined, { day: 'numeric', month: 'short' })}
+                  </span>
+                </li>
+              ))}
             </ul>
           )}
         </div>

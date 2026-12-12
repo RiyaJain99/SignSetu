@@ -32,11 +32,26 @@ export interface SpellRun {
   skipped: number;
   ms: number;
 }
+/** One finished sentence in the Sentence Builder. */
+export interface SentenceRun {
+  at: number;
+  english: string;
+  gloss: string;
+  /** signs in the sentence (fingerspelled words count as one) */
+  total: number;
+  /** matched on the first try */
+  clean: number;
+  /** matched in the end */
+  matched: number;
+  skipped: number;
+  ms: number;
+}
 export interface Meta {
   /** attempts and passes per local day, "YYYY-MM-DD" */
   days: Record<string, { attempts: number; passes: number }>;
   quizzes: QuizRun[];
   spells: SpellRun[];
+  sentences?: SentenceRun[];
   /** when progress was last reset; older history from another device is dropped when merging */
   resetAt?: number;
 }
@@ -51,7 +66,7 @@ const GUEST_KEY = 'signsetu.progress.v1';
 const GUEST_META_KEY = 'signsetu.meta.v1';
 const RECENT_N = 5;
 const listeners = new Set<() => void>();
-const emptyMeta = (): Meta => ({ days: {}, quizzes: [], spells: [] });
+const emptyMeta = (): Meta => ({ days: {}, quizzes: [], spells: [], sentences: [] });
 
 function readJson<T>(key: string, empty: T): T {
   try {
@@ -127,7 +142,7 @@ export function mergeRemote(remote: Partial<ProgressData> | undefined): Progress
 export function guestProgress(): ProgressData {
   return { store: readJson<Store>(GUEST_KEY, {}), meta: readJson<Meta>(GUEST_META_KEY, emptyMeta()) };
 }
-export const hasProgress = (d: ProgressData) => Object.values(d.store).some((p) => p.attempts > 0) || d.meta.quizzes.length > 0 || (d.meta.spells ?? []).length > 0;
+export const hasProgress = (d: ProgressData) => Object.values(d.store).some((p) => p.attempts > 0) || d.meta.quizzes.length > 0 || (d.meta.spells ?? []).length > 0 || (d.meta.sentences ?? []).length > 0;
 export function clearGuestProgress() {
   localStorage.removeItem(GUEST_KEY);
   localStorage.removeItem(GUEST_META_KEY);
@@ -142,7 +157,7 @@ export function normalize(d: Partial<ProgressData> | undefined): ProgressData {
   const m = d?.meta;
   return {
     store: d?.store ?? {},
-    meta: { days: m?.days ?? {}, quizzes: m?.quizzes ?? [], spells: m?.spells ?? [], ...(m?.resetAt ? { resetAt: m.resetAt } : {}) },
+    meta: { days: m?.days ?? {}, quizzes: m?.quizzes ?? [], spells: m?.spells ?? [], sentences: m?.sentences ?? [], ...(m?.resetAt ? { resetAt: m.resetAt } : {}) },
   };
 }
 
@@ -159,7 +174,7 @@ export function mergeProgress(a0: ProgressData, b0: ProgressData): ProgressData 
       ? x
       : {
           store: Object.fromEntries(Object.entries(x.store).filter(([, p]) => p.last > resetAt)),
-          meta: { days: {}, quizzes: x.meta.quizzes.filter((q) => q.at > resetAt), spells: (x.meta.spells ?? []).filter((q) => q.at > resetAt) },
+          meta: { days: {}, quizzes: x.meta.quizzes.filter((q) => q.at > resetAt), spells: (x.meta.spells ?? []).filter((q) => q.at > resetAt), sentences: (x.meta.sentences ?? []).filter((q) => q.at > resetAt) },
         };
   const a = since(a0);
   const b = since(b0);
@@ -181,6 +196,7 @@ export function mergeProgress(a0: ProgressData, b0: ProgressData): ProgressData 
       days,
       quizzes: join(a.meta.quizzes, b.meta.quizzes, (r) => `${r.at}|${r.deck}`),
       spells: join(a.meta.spells, b.meta.spells, (r) => `${r.at}|${r.word}`),
+      sentences: join(a.meta.sentences, b.meta.sentences, (r) => `${r.at}|${r.english}`),
       ...(resetAt ? { resetAt } : {}),
     },
   };
@@ -211,6 +227,11 @@ export function recordQuiz(run: QuizRun) {
 
 export function recordSpell(run: SpellRun) {
   meta = { ...meta, spells: [...(meta.spells ?? []), run].slice(-50) };
+  emit();
+}
+
+export function recordSentence(run: SentenceRun) {
+  meta = { ...meta, sentences: [...(meta.sentences ?? []), run].slice(-50) };
   emit();
 }
 
