@@ -22,12 +22,12 @@ export const MOVE = {
   /** a sign counts as "static" below this path length (shoulder widths) */
   STATIC: 0.25,
   /** acceptable length ratio attempt/reference */
-  SHORT: 0.6,
-  LONG: 1.7,
+  SHORT: 0.5,
+  LONG: 2.0,
   /** max angle between net displacement directions */
   DIR_DEG: 60,
   /** max mean DTW distance (shoulder widths) */
-  DTW: 0.22,
+  DTW: 0.28,
 };
 
 function describeDir(v: Point3): string {

@@ -7,17 +7,21 @@ import HandShapeVisual from '../components/HandShapeVisual';
 import { assessHandshape, FINGERS, type ShapeResult } from '../assess/handshape';
 import SignVisual from '../components/SignVisual';
 import ReferencePlayer from '../components/ReferencePlayer';
-import { assess, type Feedback } from '../assess';
+import { assess, resultLabel, type Feedback } from '../assess';
+import { framingOf, FRAMING_TIP, type Framing } from '../lib/framing';
 import { recordAttempt } from '../lib/progress';
 import type { Frame, Point3, SignRecording } from '../lib/types';
 import { useLandmarkStream } from '../lib/useLandmarkStream';
 import { normalizeRecording, trimIdle } from '../lib/normalize';
 
-type Phase = 'idle' | 'camera' | 'countdown' | 'recording' | 'checking' | 'holding' | 'result';
+type Phase = 'idle' | 'camera' | 'framing' | 'countdown' | 'recording' | 'checking' | 'holding' | 'result';
 const RECORD_MS = 3000;
 /** Still signs: matching frames in a row needed to pass (~0.5 s), and how long to keep trying. */
 const HOLD_FRAMES = 15;
 const HOLD_TIMEOUT_MS = 20000;
+/** Moving signs: frames in a row with shoulders and a hand in view before recording, and how long to wait. */
+const FRAMED_FRAMES = 10;
+const FRAMING_TIMEOUT_MS = 20000;
 
 const BTN_PRIMARY =
   'inline-flex items-center justify-center gap-gutter-sm bg-light-primary text-light-on-primary px-gutter-lg py-gutter-md rounded-none font-label hover:bg-light-primary-container focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink-coffee transition-colors duration-state-change ease-state-change disabled:opacity-60';
@@ -90,6 +94,8 @@ function Studio({ sign, catalog }: { sign: SignEntry; catalog: SignEntry[] }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [shape, setShape] = useState<ShapeResult | null>(null);
   const [held, setHeld] = useState(0);
+  const [framing, setFraming] = useState<Framing | null>(null);
+  const framed = useRef<{ state: Framing; streak: number }>({ state: 'no-body', streak: 0 });
   const cameraOn = phase !== 'idle';
   const isStatic = sign.kind === 'static';
 
@@ -108,6 +114,10 @@ function Studio({ sign, catalog }: { sign: SignEntry; catalog: SignEntry[] }) {
   );
   const onFrame = useCallback(
     (f: Frame, aspect: number) => {
+      const fr = framingOf(f);
+      const prev = framed.current;
+      framed.current = { state: fr, streak: fr === 'ok' ? prev.streak + 1 : 0 };
+      if (fr !== prev.state) setFraming(fr);
       const h = hold.current;
       if (!h) return;
       const hands = [f.rh, f.lh].filter((x): x is Point3[] => !!x).map((hd) => hd.map(([x, y, z]) => [x * aspect, y, z] as Point3));
@@ -125,7 +135,7 @@ function Studio({ sign, catalog }: { sign: SignEntry; catalog: SignEntry[] }) {
     [finishHold],
   );
   useEffect(() => () => clearTimeout(hold.current?.timer), []);
-  const { status, error, record } = useLandmarkStream(videoRef, canvasRef, cameraOn, isStatic ? onFrame : undefined);
+  const { status, error, record } = useLandmarkStream(videoRef, canvasRef, cameraOn, onFrame);
 
   const pick = (id: string) => {
     navigate(`/practice?sign=${id}`);
@@ -163,6 +173,19 @@ function Studio({ sign, catalog }: { sign: SignEntry; catalog: SignEntry[] }) {
       if (active.length > 1) recordMs = Math.min(9000, Math.max(RECORD_MS, active[active.length - 1].t - active[0].t + 1500));
     }
     setRecSeconds(Math.round(recordMs / 1000));
+    // the check compares hand position with the body, so wait until both shoulders and a hand are in view
+    if (framed.current.streak < FRAMED_FRAMES) {
+      setPhase('framing');
+      const f0 = performance.now();
+      while (framed.current.streak < FRAMED_FRAMES) {
+        if (performance.now() - f0 > FRAMING_TIMEOUT_MS) {
+          setMessage(`Not checked: ${FRAMING_TIP[framed.current.state]}`);
+          setPhase('result');
+          return;
+        }
+        await new Promise((r) => setTimeout(r, 100));
+      }
+    }
     setPhase('countdown');
     for (let n = 3; n > 0; n--) {
       setCount(n);
@@ -189,11 +212,11 @@ function Studio({ sign, catalog }: { sign: SignEntry; catalog: SignEntry[] }) {
     statusRef.current = status;
   }, [status]);
 
-  const busy = phase === 'countdown' || phase === 'recording' || phase === 'checking';
+  const busy = phase === 'framing' || phase === 'countdown' || phase === 'recording' || phase === 'checking';
   const checkLabel =
     phase === 'holding'
       ? 'Stop'
-      : phase === 'countdown' ? `Get ready… ${count}` : phase === 'recording' ? `Sign now (${recSeconds} s)…` : phase === 'checking' ? 'Checking…' : phase === 'result' ? 'Try Again' : 'Check My Sign';
+      : phase === 'framing' ? 'Waiting for you to be in frame…' : phase === 'countdown' ? `Get ready… ${count}` : phase === 'recording' ? `Sign now (${recSeconds} s)…` : phase === 'checking' ? 'Checking…' : phase === 'result' ? 'Try Again' : 'Check My Sign';
 
   return (
     <>
@@ -261,14 +284,14 @@ function Studio({ sign, catalog }: { sign: SignEntry; catalog: SignEntry[] }) {
               ) : (
                 <span role="status" className="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs bg-warning text-on-warning rounded-none font-label">
                   <span className="material-symbols-outlined text-label-lg" aria-hidden="true">pan_tool</span>
-                  <span>{feedback ? feedback.tip : lesson.tip}</span>
+                  <span>{phase === 'framing' ? (framing && framing !== 'ok' ? FRAMING_TIP[framing] : 'Hold still, checking you are in frame…') : feedback ? feedback.tip : lesson.tip}</span>
                 </span>
               )}
               {feedback && (
                 <ul className="font-label text-label-sm text-light-on-surface-variant flex flex-wrap gap-x-gutter-md gap-y-gutter-xs">
                   {feedback.results.map((r) => (
-                    <li key={r.param} className={r.ok ? 'text-success' : 'text-light-primary'}>
-                      {r.ok ? '✓' : '✗'} {r.param.toUpperCase()}
+                    <li key={`${r.hand}-${r.param}`} className={r.ok ? 'text-success' : 'text-light-primary'}>
+                      {r.ok ? '✓' : '✗'} {resultLabel(r)}
                     </li>
                   ))}
                 </ul>
@@ -328,6 +351,8 @@ function Studio({ sign, catalog }: { sign: SignEntry; catalog: SignEntry[] }) {
                 <span className={`px-gutter-md py-gutter-xs font-label text-label-sm ${phase === 'recording' ? 'bg-accent text-paper-parchment' : 'bg-ink-coffee text-paper-parchment'}`}>
                   {phase === 'recording'
                     ? '● RECORDING'
+                    : !isStatic && status === 'live' && framing && framing !== 'ok'
+                      ? 'SIT BACK'
                     : phase === 'holding'
                       ? `HOLD ${Math.round(held * 100)}%`
                       : status === 'starting'

@@ -16,7 +16,7 @@ export function facingOf(n: Point3): Facing {
 }
 
 /** Angle (degrees) above which the palm orientation counts as wrong. */
-export const ORIENTATION_TOL = 50;
+export const ORIENTATION_TOL = 60;
 
 function meanNormal(frames: NormFrame[]): Point3 | null {
   // middle half of the sign, where the hand is usually held in its target orientation

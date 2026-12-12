@@ -1,7 +1,6 @@
-import { normalizeRecording, trimIdle, type NormFrame } from '../lib/normalize';
+import { normalizeRecording, trimIdle, trimRest, type NormFrame } from '../lib/normalize';
 import type { Point3 } from '../lib/types';
 import { domFrames, palmCenter } from './geometry';
-import { MOVE, pathLength } from './movement';
 import type { SignRecording } from '../lib/types';
 import { assessLocation } from './location';
 import { assessMovement } from './movement';
@@ -35,14 +34,20 @@ export function swapHands(frames: NormFrame[]): NormFrame[] {
   return frames.map((f) => ({ t: f.t, pose: flip(f.pose), dom: flip(f.nondom), nondom: flip(f.dom) }));
 }
 
-/** A sign is two-handed if the reference's other hand is visible most of the time and either moves or is raised. */
+/**
+ * A sign is two-handed if the reference's other hand is visible most of the time and is raised to chest height or above
+ * for most of the sign. (Path length alone is not used: landmark jitter makes a resting hand look like it moves,
+ * which wrongly marked one-handed signs such as Budget as two-handed and failed learners whose other hand was down.)
+ */
 export function isTwoHanded(ref: NormFrame[]): boolean {
   const vis = ref.filter((f) => f.nondom).length / Math.max(1, ref.length);
   if (vis < 0.6) return false;
   const other = domFrames(swapHands(ref)).map((x) => palmCenter(x.h));
-  const raised = other.length > 0 && other.filter((p) => p[1] < 0.9).length / other.length > 0.5; // above the waist
-  return raised || pathLength(other) > MOVE.STATIC * 2;
+  return other.length > 0 && other.filter((p) => p[1] < 0.75).length / other.length > 0.5; // chest height or above
 }
+
+/** Short chip label for a result, e.g. "LOCATION" or "OTHER HAND · LOCATION". */
+export const resultLabel = (r: AssessResult) => `${r.hand === 'other' ? 'OTHER HAND · ' : ''}${r.param.toUpperCase()}`;
 
 export function tipFor(r: AssessResult): string {
   const t = tipText(r);
@@ -70,8 +75,8 @@ function tipText(r: AssessResult): string {
 
 /** Run every available assessor and turn the results into one tip. */
 export function assess(attempt: SignRecording, reference: SignRecording): Feedback {
-  const a = trimIdle(normalizeRecording(attempt));
-  const r = trimIdle(normalizeRecording(reference));
+  const a = trimRest(trimIdle(normalizeRecording(attempt)));
+  const r = trimRest(trimIdle(normalizeRecording(reference)));
   const results: AssessResult[] = [assessLocation(a, r), assessOrientation(a, r), assessMovement(a, r)].map((x) => ({ ...x, hand: 'main' as const }));
   if (isTwoHanded(r)) {
     const a2 = swapHands(a);

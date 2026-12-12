@@ -114,3 +114,24 @@ export function trimIdle(frames: NormFrame[], threshold = 0.02, pad = 3): NormFr
   if (first < 0) return frames.filter((f) => !!f.dom);
   return frames.slice(Math.max(0, first - pad), Math.min(frames.length, last + pad + 1));
 }
+
+/** Palm height (shoulder widths below the shoulder line, about mid-chest) above which the dominant hand counts as signing rather than rising from or dropping to rest. */
+export const REST_Y = 0.6;
+
+/**
+ * Cut the "raise the hand from rest" and "drop it back" parts, keeping only the sign itself.
+ * Reference videos start and end with the hands down by the waist, but a learner in front of a webcam
+ * often starts with the hand already up, so comparing those parts unfairly fails location and movement.
+ * Signs made low (hand above REST_Y for under a third of the time) are left unchanged.
+ */
+export function trimRest(frames: NormFrame[], minShare = 0.3): NormFrame[] {
+  const raised = frames.map((f) => {
+    if (!f.dom) return false;
+    const h = f.dom;
+    const y = (h[0][1] + h[5][1] + h[9][1] + h[17][1]) / 4;
+    return y < REST_Y;
+  });
+  const n = raised.filter(Boolean).length;
+  if (n < 5 || n < minShare * frames.filter((f) => f.dom).length) return frames;
+  return frames.slice(raised.indexOf(true), raised.lastIndexOf(true) + 1);
+}

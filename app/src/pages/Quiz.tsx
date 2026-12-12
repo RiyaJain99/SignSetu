@@ -7,6 +7,8 @@ import { useCatalog, type SignEntry } from '../data/catalog';
 import { badges, type Badge } from '../lib/badges';
 import { accuracy, isMastered, isWeak, recordAttempt, recordQuiz, useProgress, type SignProgress } from '../lib/progress';
 import { useSignCheck, type CheckOutcome } from '../lib/useSignCheck';
+import { FRAMING_TIP } from '../lib/framing';
+import { resultLabel } from '../assess';
 
 type DeckId = 'letters' | 'numbers' | 'words' | 'mixed' | 'weak';
 const DECKS: { id: DeckId; label: string; note: string }[] = [
@@ -191,7 +193,7 @@ function Play({
   }, [answers]);
   const score = answers.reduce((n, a) => n + a.points, 0);
   const isStatic = sign.kind === 'static';
-  const busy = cam.phase === 'countdown' || cam.phase === 'recording' || cam.phase === 'checking';
+  const busy = cam.phase === 'framing' || cam.phase === 'countdown' || cam.phase === 'recording' || cam.phase === 'checking';
 
   const go = async () => {
     setOutcome(null);
@@ -212,7 +214,7 @@ function Play({
 
   const what = sign.category === 'Alphabet' ? 'the letter' : sign.category === 'Numbers' ? 'the number' : 'the word';
   const label =
-    cam.phase === 'holding' ? 'Give Up' : cam.phase === 'countdown' ? `Get ready… ${cam.count}` : cam.phase === 'recording' ? `Sign now (${cam.recSeconds} s)…` : cam.phase === 'checking' ? 'Checking…' : 'Check Me';
+    cam.phase === 'holding' ? 'Give Up' : cam.phase === 'framing' ? 'Waiting for you to be in frame…' : cam.phase === 'countdown' ? `Get ready… ${cam.count}` : cam.phase === 'recording' ? `Sign now (${cam.recSeconds} s)…` : cam.phase === 'checking' ? 'Checking…' : 'Check Me';
 
   return (
     <>
@@ -242,7 +244,7 @@ function Play({
             <div aria-live="polite" className="flex flex-col items-start gap-gutter-sm">
               {outcome ? (
                 outcome.unchecked ? (
-                  <p className="font-body text-body-md text-light-on-surface-variant max-w-prose">This sign could not be checked (camera off or reference missing). Skip it for now.</p>
+                  <p className="font-body text-body-md text-ink-coffee max-w-prose">{outcome.reason ?? 'This sign could not be checked.'} Press Try Once More, or skip it.</p>
                 ) : (
                   <>
                     <span role="status" className={`inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs font-label ${outcome.passed ? 'bg-success text-on-success' : 'bg-warning text-on-warning'}`}>
@@ -255,14 +257,19 @@ function Play({
                     {outcome.feedback && (
                       <ul className="font-label text-label-sm flex flex-wrap gap-x-gutter-md gap-y-gutter-xs">
                         {outcome.feedback.results.map((r) => (
-                          <li key={r.param} className={r.ok ? 'text-success' : 'text-light-primary'}>
-                            {r.ok ? '✓' : '✗'} {r.param.toUpperCase()}
+                          <li key={`${r.hand}-${r.param}`} className={r.ok ? 'text-success' : 'text-light-primary'}>
+                            {r.ok ? '✓' : '✗'} {resultLabel(r)}
                           </li>
                         ))}
                       </ul>
                     )}
                   </>
                 )
+              ) : cam.phase === 'framing' ? (
+                <span role="status" className="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs font-label bg-warning text-on-warning">
+                  <span className="material-symbols-outlined text-label-lg" aria-hidden="true">accessibility_new</span>
+                  <span>{cam.framing && cam.framing !== 'ok' ? FRAMING_TIP[cam.framing] : 'Hold still, checking you are in frame…'}</span>
+                </span>
               ) : cam.phase === 'holding' ? (
                 <>
                   <span role="status" className={`inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs font-label ${cam.shape?.ok ? 'bg-success text-on-success' : 'bg-warning text-on-warning'}`}>
@@ -280,7 +287,9 @@ function Play({
                 </>
               ) : (
                 <p className="font-body text-body-md text-light-on-surface-variant max-w-prose">
-                  {isStatic ? 'Press Check Me, then make the hand shape and hold it still.' : 'Press Check Me. After the 3-2-1 countdown, sign the word once.'}
+                  {isStatic
+                    ? 'Press Check Me, then make the hand shape and hold it still.'
+                    : 'Sit back so your head, both shoulders and your hands are in the mirror. Press Check Me, and after the 3-2-1 countdown sign the word once.'}
                 </p>
               )}
               {cam.error && <p className="font-body text-body-md text-light-error max-w-prose">Camera problem: {cam.error}. Allow camera access (the site must be on https or localhost).</p>}
@@ -293,7 +302,7 @@ function Play({
                     <span>{i + 1 >= questions.length ? 'See Results' : 'Next Question'}</span>
                     <span className="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
                   </button>
-                  {!outcome.passed && !outcome.unchecked && (
+                  {!outcome.passed && (
                     <button type="button" onClick={go} className={BTN_SECONDARY}>
                       Try Once More
                     </button>
@@ -336,7 +345,7 @@ function Play({
               )}
               <div className="absolute bottom-5 inset-x-0 flex justify-center">
                 <span className={`px-gutter-md py-gutter-xs font-label text-label-sm ${cam.phase === 'recording' ? 'bg-accent text-paper-parchment' : 'bg-ink-coffee text-paper-parchment'}`}>
-                  {cam.phase === 'recording' ? '● RECORDING' : cam.phase === 'holding' ? `HOLD ${Math.round(cam.held * 100)}%` : cam.status === 'starting' ? 'LOADING…' : 'LIVE MIRROR'}
+                  {cam.phase === 'recording' ? '● RECORDING' : !isStatic && cam.status === 'live' && cam.framing && cam.framing !== 'ok' ? 'SIT BACK' : cam.phase === 'holding' ? `HOLD ${Math.round(cam.held * 100)}%` : cam.status === 'starting' ? 'LOADING…' : 'LIVE MIRROR'}
                 </span>
               </div>
             </div>

@@ -13,7 +13,7 @@ interface BodyMarks {
 }
 
 /** Median y of face landmarks (normalised coords; shoulders are at y = 0, unit = shoulder width). */
-function bodyMarks(frames: NormFrame[]): BodyMarks | null {
+export function bodyMarks(frames: NormFrame[]): BodyMarks | null {
   const ps = frames.map((f) => f.pose).filter((p): p is Point3[] => !!p);
   if (!ps.length) return null;
   return {
@@ -46,7 +46,7 @@ export function sideOf(p: Point3): 'centre' | 'dominant side' | 'other side' {
 }
 
 /** Distance (in shoulder widths) below which a location counts as correct. */
-export const LOCATION_TOL = 0.45;
+export const LOCATION_TOL = 0.55;
 
 function phase(frames: NormFrame[], from: number, to: number) {
   const d = domFrames(frames, from, to);
