@@ -17,10 +17,23 @@ export interface QuizRun {
   total: number;
   bestStreak: number;
 }
+/** One finished fingerspelling word. */
+export interface SpellRun {
+  at: number;
+  word: string;
+  /** letters matched on the first try */
+  clean: number;
+  /** letters matched in the end (some after a retry) */
+  matched: number;
+  /** letters skipped */
+  skipped: number;
+  ms: number;
+}
 interface Meta {
   /** attempts and passes per local day, "YYYY-MM-DD" */
   days: Record<string, { attempts: number; passes: number }>;
   quizzes: QuizRun[];
+  spells: SpellRun[];
 }
 type Store = Record<string, SignProgress>;
 
@@ -37,7 +50,7 @@ function readJson<T>(key: string, empty: T): T {
   }
 }
 let cache: Store = readJson<Store>(KEY, {});
-let meta: Meta = readJson<Meta>(META_KEY, { days: {}, quizzes: [] });
+let meta: Meta = readJson<Meta>(META_KEY, { days: {}, quizzes: [], spells: [] });
 let snapshot = { store: cache, meta };
 
 export const dayKey = (t: number) => {
@@ -68,9 +81,14 @@ export function recordQuiz(run: QuizRun) {
   emit();
 }
 
+export function recordSpell(run: SpellRun) {
+  meta = { ...meta, spells: [...(meta.spells ?? []), run].slice(-50) };
+  emit();
+}
+
 export function resetProgress() {
   cache = {};
-  meta = { days: {}, quizzes: [] };
+  meta = { days: {}, quizzes: [], spells: [] };
   emit();
 }
 

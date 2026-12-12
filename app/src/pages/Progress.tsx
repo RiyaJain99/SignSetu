@@ -25,6 +25,8 @@ export default function Progress() {
   const weak = practised.filter(([, p]) => isWeak(p)).sort(([, a], [, b]) => accuracy(a) - accuracy(b) || a.last - b.last);
   const allBadges = catalog.length ? badges({ store, meta, catalog }) : [];
   const earnedCount = allBadges.filter((b) => b.earned).length;
+  const spells = meta.spells ?? [];
+  const spellClean = spells.filter((r) => r.clean === r.word.replace(/ /g, '').length).length;
 
   const stats = [
     { n: practised.length, label: 'SIGNS PRACTISED' },
@@ -168,6 +170,39 @@ export default function Progress() {
             </>
           ) : (
             <p className="font-body text-body-lg text-light-on-surface-variant">{practised.length ? 'No weak signs right now. Well done!' : 'Nothing to revise yet.'}</p>
+          )}
+        </div>
+      </section>
+
+      <Bar left="FINGERSPELLING" right={`${spells.length} WORD${spells.length === 1 ? '' : 'S'} SPELLED`} />
+      <section className="bg-paper-parchment px-gutter-lg md:px-page-margin py-section">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+          <div className="lg:col-span-5 flex flex-col items-start gap-gutter-md">
+            <h2 className="font-headline text-headline-md text-ink-coffee">Words You Spelled</h2>
+            <p className="font-body text-body-md text-light-on-surface-variant max-w-prose">
+              {spells.length
+                ? `${spellClean} of ${spells.length} spelled with every letter right first time. Each letter also counts towards the Alphabet unit above.`
+                : 'Spell a word or your name letter by letter. Each letter counts towards the Alphabet unit.'}
+            </p>
+            <Link to="/spell" className={spells.length ? BTN_SECONDARY : BTN_PRIMARY}>
+              <span className="material-symbols-outlined text-title-md" aria-hidden="true">sign_language</span>
+              {spells.length ? 'Spell Another Word' : 'Try Fingerspelling'}
+            </Link>
+          </div>
+          {spells.length > 0 && (
+            <ul className="lg:col-span-7 grid grid-cols-1 md:grid-cols-2 gap-gutter-sm">
+              {[...spells].reverse().slice(0, 8).map((r) => {
+                const n = r.word.replace(/ /g, '').length;
+                return (
+                  <li key={r.at} className="flex items-center justify-between gap-gutter-md bg-paper-peach p-gutter-sm">
+                    <span className="font-title text-title-md text-ink-coffee tracking-[0.15em]">{r.word}</span>
+                    <span className={`font-label text-label-sm ${r.clean === n ? 'text-success' : 'text-light-on-surface-variant'}`}>
+                      {r.matched}/{n} · {Math.round(r.ms / 1000)} s · {new Date(r.at).toLocaleDateString(undefined, { day: 'numeric', month: 'short' })}
+                    </span>
+                  </li>
+                );
+              })}
+            </ul>
           )}
         </div>
       </section>

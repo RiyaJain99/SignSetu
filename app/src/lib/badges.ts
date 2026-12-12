@@ -1,5 +1,5 @@
 import type { SignEntry } from '../data/catalog';
-import { dayStreak, isMastered, type QuizRun, type SignProgress } from './progress';
+import { dayStreak, isMastered, type QuizRun, type SignProgress, type SpellRun } from './progress';
 
 export interface Badge {
   id: string;
@@ -13,7 +13,7 @@ export interface Badge {
 
 interface Input {
   store: Record<string, SignProgress>;
-  meta: { days: Record<string, { attempts: number; passes: number }>; quizzes: QuizRun[] };
+  meta: { days: Record<string, { attempts: number; passes: number }>; quizzes: QuizRun[]; spells?: SpellRun[] };
   catalog: SignEntry[];
 }
 
@@ -32,6 +32,8 @@ export function badges({ store, meta, catalog }: Input): Badge[] {
   const bestStreak = Math.max(0, ...meta.quizzes.map((q) => q.bestStreak));
   const perfect = meta.quizzes.some((q) => q.total >= 5 && q.correct === q.total);
   const days = dayStreak(meta.days);
+  const spells = meta.spells ?? [];
+  const cleanWord = spells.some((r) => r.word.length >= 4 && r.clean === r.word.length);
 
   const b = (id: string, icon: string, title: string, how: string, progress: number): Badge => ({ id, icon, title, how, progress, earned: progress >= 1 });
   return [
@@ -43,6 +45,8 @@ export function badges({ store, meta, catalog }: Input): Badge[] {
     b('alphabet', 'abc', 'Alphabet Ace', `Match every letter (${lettersDone}/${letters.length})`, frac(lettersDone, letters.length)),
     b('numbers', 'pin', 'Number Ninja', `Match every number (${numbersDone}/${numbers.length})`, frac(numbersDone, numbers.length)),
     b('words10', 'forum', 'Word Builder', `Match 10 different words (${Math.min(words, 10)}/10)`, frac(words, 10)),
+    b('spell1', 'spellcheck', 'Spell It Out', 'Fingerspell a whole word', frac(spells.filter((r) => r.matched === r.word.length).length, 1)),
+    b('spellclean', 'auto_awesome', 'Clean Hands', 'Fingerspell a word of 4+ letters with no misses', cleanWord ? 1 : 0),
     b('master10', 'workspace_premium', 'Ten Mastered', `Master 10 signs (${Math.min(mastered, 10)}/10)`, frac(mastered, 10)),
     b('days3', 'calendar_month', 'Three-Day Habit', `Practise 3 days in a row (${Math.min(days, 3)}/3)`, frac(days, 3)),
   ];

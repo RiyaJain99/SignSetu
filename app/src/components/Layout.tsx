@@ -6,6 +6,7 @@ import { useProgress } from '../lib/progress';
 const LINKS = [
   { to: '/learn', label: 'Learn' },
   { to: '/practice', label: 'Practice Studio' },
+  { to: '/spell', label: 'Fingerspell' },
   { to: '/quiz', label: 'Quiz' },
   { to: '/dictionary', label: 'Sign Dictionary' },
   { to: '/progress', label: 'Progress' },

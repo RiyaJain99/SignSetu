@@ -2,6 +2,7 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import Layout from './components/Layout';
 import { ModeProvider } from './components/mode';
 import Capture from './pages/Capture';
+import Fingerspell from './pages/Fingerspell';
 import Learn from './pages/Learn';
 import Progress from './pages/Progress';
 import Quiz from './pages/Quiz';
@@ -21,6 +22,7 @@ export default function App() {
             <Route path="/lessons" element={<Navigate to="/learn" replace />} />
             <Route path="/dictionary" element={<SignDictionary />} />
             <Route path="/guide" element={<ParentGuide />} />
+            <Route path="/spell" element={<Fingerspell />} />
             <Route path="/quiz" element={<Quiz />} />
             <Route path="/progress" element={<Progress />} />
             <Route path="/milestones" element={<Navigate to="/progress" replace />} />
