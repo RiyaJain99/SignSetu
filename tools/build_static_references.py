@@ -90,7 +90,9 @@ def main() -> None:
                     k = 400 / max(h, w)
                     bgr = cv2.resize(bgr, (int(w * k), int(h * k)))
                 res = lm.detect(mp.Image(image_format=mp.ImageFormat.SRGB, data=cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB)))
-                hands = [[[round(l.x, 4), round(l.y, 4), round(l.z, 4)] for l in hand] for hand in res.hand_landmarks]
+                # x is scaled by the aspect ratio so angles match the true image (the app does the same for the webcam)
+                ar = bgr.shape[1] / bgr.shape[0]
+                hands = [[[round(l.x * ar, 4), round(l.y, 4), round(l.z, 4)] for l in hand] for hand in res.hand_landmarks]
                 if hands:
                     samples.append({"hands": hands, "source": p.name})
             if not samples:
