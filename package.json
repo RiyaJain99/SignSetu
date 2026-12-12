@@ -1,0 +1,13 @@
+{
+  "name": "signsetu",
+  "private": true,
+  "description": "Run from the repo root: these scripts delegate to app/.",
+  "scripts": {
+    "postinstall": "npm --prefix app install",
+    "dev": "npm --prefix app run dev",
+    "build": "npm --prefix app run build",
+    "preview": "npm --prefix app run preview",
+    "test": "npm --prefix app test",
+    "eval": "npm --prefix app run eval"
+  }
+}

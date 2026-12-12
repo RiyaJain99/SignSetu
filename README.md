@@ -16,8 +16,7 @@ Final year project.
 ## Run the app
 
 ```bash
-cd app
-npm install
+npm install        # from the repo root (or inside app/, both work)
 npm run dev        # open the printed localhost URL; allow camera access
 npm test           # unit tests (normalisation etc.)
 npm run build      # production build + service worker
