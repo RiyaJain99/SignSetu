@@ -1651,6 +1651,814 @@
    "clips": 3,
    "quality": 0.79,
    "source": "INCLUDE"
+  },
+  {
+   "id": "actor",
+   "en": "Actor",
+   "category": "Jobs",
+   "clips": 3,
+   "quality": 0.82,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "alright",
+   "en": "Alright",
+   "category": "Greetings",
+   "clips": 3,
+   "quality": 0.92,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "animal",
+   "en": "Animal",
+   "category": "Animals",
+   "clips": 3,
+   "quality": 0.93,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "artist",
+   "en": "Artist",
+   "category": "Jobs",
+   "clips": 3,
+   "quality": 0.87,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "author",
+   "en": "Author",
+   "category": "Jobs",
+   "clips": 3,
+   "quality": 0.82,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "bag",
+   "en": "Bag",
+   "category": "Home",
+   "clips": 3,
+   "quality": 0.86,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "bathroom",
+   "en": "Bathroom",
+   "category": "Home",
+   "clips": 3,
+   "quality": 0.75,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "beautiful",
+   "en": "Beautiful",
+   "category": "Adjectives",
+   "clips": 3,
+   "quality": 0.81,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "bed",
+   "en": "Bed",
+   "category": "Home",
+   "clips": 3,
+   "quality": 0.64,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "bedroom",
+   "en": "Bedroom",
+   "category": "Home",
+   "clips": 3,
+   "quality": 0.72,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "bicycle",
+   "en": "Bicycle",
+   "category": "Means of Transportation",
+   "clips": 3,
+   "quality": 0.83,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "bird",
+   "en": "Bird",
+   "category": "Animals",
+   "clips": 3,
+   "quality": 0.9,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "blind",
+   "en": "Blind",
+   "category": "Adjectives",
+   "clips": 3,
+   "quality": 0.78,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "blue",
+   "en": "Blue",
+   "category": "Colours",
+   "clips": 3,
+   "quality": 0.86,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "boat",
+   "en": "Boat",
+   "category": "Means of Transportation",
+   "clips": 3,
+   "quality": 0.83,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "book",
+   "en": "Book",
+   "category": "Home",
+   "clips": 3,
+   "quality": 0.8,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "brown",
+   "en": "Brown",
+   "category": "Colours",
+   "clips": 3,
+   "quality": 0.88,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "bus",
+   "en": "Bus",
+   "category": "Means of Transportation",
+   "clips": 3,
+   "quality": 0.88,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "camera",
+   "en": "Camera",
+   "category": "Electronics",
+   "clips": 3,
+   "quality": 0.83,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "car",
+   "en": "Car",
+   "category": "Means of Transportation",
+   "clips": 3,
+   "quality": 0.85,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "cat",
+   "en": "Cat",
+   "category": "Animals",
+   "clips": 3,
+   "quality": 0.86,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "chair",
+   "en": "Chair",
+   "category": "Home",
+   "clips": 3,
+   "quality": 0.81,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "cheap",
+   "en": "cheap",
+   "category": "Adjectives",
+   "clips": 3,
+   "quality": 0.83,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "clothing",
+   "en": "Clothing",
+   "category": "Clothes",
+   "clips": 3,
+   "quality": 0.82,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "cow",
+   "en": "Cow",
+   "category": "Animals",
+   "clips": 3,
+   "quality": 0.88,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "curved",
+   "en": "curved",
+   "category": "Adjectives",
+   "clips": 3,
+   "quality": 0.73,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "deaf",
+   "en": "Deaf",
+   "category": "Adjectives",
+   "clips": 3,
+   "quality": 0.77,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "doctor",
+   "en": "Doctor",
+   "category": "Jobs",
+   "clips": 3,
+   "quality": 0.78,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "dog",
+   "en": "Dog",
+   "category": "Animals",
+   "clips": 3,
+   "quality": 0.93,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "door",
+   "en": "Door",
+   "category": "Home",
+   "clips": 3,
+   "quality": 0.79,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "dream",
+   "en": "Dream",
+   "category": "Home",
+   "clips": 3,
+   "quality": 0.86,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "dress",
+   "en": "Dress",
+   "category": "Clothes",
+   "clips": 3,
+   "quality": 0.87,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "expensive",
+   "en": "expensive",
+   "category": "Adjectives",
+   "clips": 3,
+   "quality": 0.67,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "female",
+   "en": "female",
+   "category": "Adjectives",
+   "clips": 3,
+   "quality": 0.77,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "fish",
+   "en": "Fish",
+   "category": "Animals",
+   "clips": 3,
+   "quality": 0.99,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "flat",
+   "en": "flat",
+   "category": "Adjectives",
+   "clips": 3,
+   "quality": 0.63,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "good-evening",
+   "en": "Good evening",
+   "category": "Greetings",
+   "clips": 3,
+   "quality": 0.84,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "good-night",
+   "en": "Good night",
+   "category": "Greetings",
+   "clips": 3,
+   "quality": 0.81,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "green",
+   "en": "Green",
+   "category": "Colours",
+   "clips": 3,
+   "quality": 0.87,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "happy",
+   "en": "happy",
+   "category": "Adjectives",
+   "clips": 3,
+   "quality": 0.85,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "hat",
+   "en": "Hat",
+   "category": "Clothes",
+   "clips": 3,
+   "quality": 0.75,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "horse",
+   "en": "Horse",
+   "category": "Animals",
+   "clips": 3,
+   "quality": 0.76,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "how-are-you",
+   "en": "How are you",
+   "category": "Greetings",
+   "clips": 3,
+   "quality": 0.87,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "job",
+   "en": "Job",
+   "category": "Jobs",
+   "clips": 3,
+   "quality": 0.82,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "kitchen",
+   "en": "Kitchen",
+   "category": "Home",
+   "clips": 3,
+   "quality": 0.74,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "laptop",
+   "en": "Laptop",
+   "category": "Electronics",
+   "clips": 3,
+   "quality": 0.85,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "lawyer",
+   "en": "Lawyer",
+   "category": "Jobs",
+   "clips": 3,
+   "quality": 0.9,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "letter",
+   "en": "Letter",
+   "category": "Home",
+   "clips": 3,
+   "quality": 0.83,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "lock",
+   "en": "Lock",
+   "category": "Home",
+   "clips": 3,
+   "quality": 0.77,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "loose",
+   "en": "loose",
+   "category": "Adjectives",
+   "clips": 3,
+   "quality": 0.79,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "loud",
+   "en": "loud",
+   "category": "Adjectives",
+   "clips": 3,
+   "quality": 0.88,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "male",
+   "en": "male",
+   "category": "Adjectives",
+   "clips": 3,
+   "quality": 0.81,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "manager",
+   "en": "Manager",
+   "category": "Jobs",
+   "clips": 3,
+   "quality": 0.86,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "mean",
+   "en": "Mean",
+   "category": "Adjectives",
+   "clips": 3,
+   "quality": 0.84,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "mouse",
+   "en": "Mouse",
+   "category": "Animals",
+   "clips": 3,
+   "quality": 0.98,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "nice",
+   "en": "Nice",
+   "category": "Adjectives",
+   "clips": 3,
+   "quality": 0.91,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "page",
+   "en": "Page",
+   "category": "Home",
+   "clips": 3,
+   "quality": 0.75,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "paint",
+   "en": "Paint",
+   "category": "Home",
+   "clips": 3,
+   "quality": 0.57,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "pant",
+   "en": "Pant",
+   "category": "Clothes",
+   "clips": 3,
+   "quality": 1.0,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "paper",
+   "en": "Paper",
+   "category": "Home",
+   "clips": 3,
+   "quality": 0.82,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "patient",
+   "en": "Patient",
+   "category": "Jobs",
+   "clips": 3,
+   "quality": 0.82,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "pen",
+   "en": "Pen",
+   "category": "Home",
+   "clips": 3,
+   "quality": 0.84,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "pencil",
+   "en": "Pencil",
+   "category": "Home",
+   "clips": 3,
+   "quality": 0.83,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "photograph",
+   "en": "Photograph",
+   "category": "Home",
+   "clips": 3,
+   "quality": 0.86,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "plane",
+   "en": "Plane",
+   "category": "Means of Transportation",
+   "clips": 3,
+   "quality": 0.74,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "pleased",
+   "en": "Pleased",
+   "category": "Greetings",
+   "clips": 3,
+   "quality": 0.95,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "pocket",
+   "en": "Pocket",
+   "category": "Clothes",
+   "clips": 3,
+   "quality": 0.77,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "police",
+   "en": "Police",
+   "category": "Jobs",
+   "clips": 3,
+   "quality": 0.83,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "poor",
+   "en": "poor",
+   "category": "Adjectives",
+   "clips": 3,
+   "quality": 0.85,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "priest",
+   "en": "Priest",
+   "category": "Jobs",
+   "clips": 3,
+   "quality": 0.46,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "quiet",
+   "en": "quiet",
+   "category": "Adjectives",
+   "clips": 3,
+   "quality": 0.85,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "radio",
+   "en": "Radio",
+   "category": "Electronics",
+   "clips": 3,
+   "quality": 0.91,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "red",
+   "en": "Red",
+   "category": "Colours",
+   "clips": 3,
+   "quality": 0.69,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "reporter",
+   "en": "Reporter",
+   "category": "Jobs",
+   "clips": 3,
+   "quality": 0.85,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "rich",
+   "en": "rich",
+   "category": "Adjectives",
+   "clips": 3,
+   "quality": 0.8,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "sad",
+   "en": "sad",
+   "category": "Adjectives",
+   "clips": 3,
+   "quality": 0.88,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "screen",
+   "en": "Screen",
+   "category": "Electronics",
+   "clips": 3,
+   "quality": 0.88,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "secretary",
+   "en": "Secretary",
+   "category": "Jobs",
+   "clips": 3,
+   "quality": 0.88,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "shirt",
+   "en": "Shirt",
+   "category": "Clothes",
+   "clips": 3,
+   "quality": 0.92,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "shoes",
+   "en": "Shoes",
+   "category": "Clothes",
+   "clips": 3,
+   "quality": 0.89,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "skirt",
+   "en": "Skirt",
+   "category": "Clothes",
+   "clips": 3,
+   "quality": 0.94,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "soap",
+   "en": "Soap",
+   "category": "Home",
+   "clips": 3,
+   "quality": 0.45,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "soldier",
+   "en": "Soldier",
+   "category": "Jobs",
+   "clips": 3,
+   "quality": 0.82,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "student",
+   "en": "Student",
+   "category": "Jobs",
+   "clips": 3,
+   "quality": 0.88,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "suit",
+   "en": "Suit",
+   "category": "Clothes",
+   "clips": 3,
+   "quality": 0.8,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "t-shirt",
+   "en": "T-Shirt",
+   "category": "Clothes",
+   "clips": 3,
+   "quality": 0.87,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "table",
+   "en": "Table",
+   "category": "Home",
+   "clips": 3,
+   "quality": 0.78,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "teacher",
+   "en": "Teacher",
+   "category": "Jobs",
+   "clips": 3,
+   "quality": 0.76,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "telephone",
+   "en": "Telephone",
+   "category": "Home",
+   "clips": 3,
+   "quality": 0.78,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "television",
+   "en": "Television",
+   "category": "Electronics",
+   "clips": 3,
+   "quality": 0.85,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "thick",
+   "en": "thick",
+   "category": "Adjectives",
+   "clips": 3,
+   "quality": 0.85,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "thin",
+   "en": "thin",
+   "category": "Adjectives",
+   "clips": 3,
+   "quality": 0.8,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "tight",
+   "en": "tight",
+   "category": "Adjectives",
+   "clips": 3,
+   "quality": 0.86,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "train",
+   "en": "Train",
+   "category": "Means of Transportation",
+   "clips": 3,
+   "quality": 0.73,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "train-ticket",
+   "en": "train ticket",
+   "category": "Means of Transportation",
+   "clips": 3,
+   "quality": 0.77,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "transportation",
+   "en": "Transportation",
+   "category": "Means of Transportation",
+   "clips": 3,
+   "quality": 0.87,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "truck",
+   "en": "Truck",
+   "category": "Means of Transportation",
+   "clips": 3,
+   "quality": 0.87,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "ugly",
+   "en": "Ugly",
+   "category": "Adjectives",
+   "clips": 3,
+   "quality": 0.78,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "waiter",
+   "en": "Waiter",
+   "category": "Jobs",
+   "clips": 3,
+   "quality": 0.89,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "window",
+   "en": "Window",
+   "category": "Home",
+   "clips": 3,
+   "quality": 0.79,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "yellow",
+   "en": "Yellow",
+   "category": "Colours",
+   "clips": 3,
+   "quality": 0.8,
+   "source": "INCLUDE"
   }
  ]
 }
