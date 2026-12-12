@@ -4,6 +4,7 @@ import { ModeProvider } from './components/mode';
 import Capture from './pages/Capture';
 import Learn from './pages/Learn';
 import Progress from './pages/Progress';
+import Quiz from './pages/Quiz';
 import ParentGuide from './pages/ParentGuide';
 import PracticeStudio from './pages/PracticeStudio';
 import SignDictionary from './pages/SignDictionary';
@@ -20,6 +21,7 @@ export default function App() {
             <Route path="/lessons" element={<Navigate to="/learn" replace />} />
             <Route path="/dictionary" element={<SignDictionary />} />
             <Route path="/guide" element={<ParentGuide />} />
+            <Route path="/quiz" element={<Quiz />} />
             <Route path="/progress" element={<Progress />} />
             <Route path="/milestones" element={<Navigate to="/progress" replace />} />
             {/* developer tool: record attempts / tuning clips as landmark JSON */}
