@@ -1,5 +1,5 @@
 {
- "source": "ISL video dataset (Kaggle)",
+ "source": "ISL video dataset (Kaggle) + INCLUDE (Sridhar et al., 2020)",
  "signs": [
   {
    "id": "bear",
@@ -427,6 +427,1230 @@
    "category": "Questions & Phrases",
    "clips": 3,
    "quality": 0.98
+  },
+  {
+   "id": "adult",
+   "en": "Adult",
+   "category": "People",
+   "clips": 3,
+   "quality": 0.79,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "afternoon",
+   "en": "Afternoon",
+   "category": "Days and Time",
+   "clips": 3,
+   "quality": 0.79,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "alive",
+   "en": "alive",
+   "category": "Adjectives",
+   "clips": 3,
+   "quality": 0.81,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "attack",
+   "en": "Attack",
+   "category": "Society",
+   "clips": 3,
+   "quality": 0.81,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "baby",
+   "en": "Baby",
+   "category": "People",
+   "clips": 3,
+   "quality": 0.86,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "bad",
+   "en": "bad",
+   "category": "Adjectives",
+   "clips": 3,
+   "quality": 0.88,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "ball",
+   "en": "Ball",
+   "category": "Society",
+   "clips": 3,
+   "quality": 0.81,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "bank",
+   "en": "Bank",
+   "category": "Places",
+   "clips": 3,
+   "quality": 0.83,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "big-large",
+   "en": "big large",
+   "category": "Adjectives",
+   "clips": 3,
+   "quality": 0.8,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "bill",
+   "en": "Bill",
+   "category": "Society",
+   "clips": 3,
+   "quality": 0.7,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "black",
+   "en": "Black",
+   "category": "Colours",
+   "clips": 3,
+   "quality": 0.78,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "box",
+   "en": "Box",
+   "category": "Home",
+   "clips": 3,
+   "quality": 0.73,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "boy",
+   "en": "Boy",
+   "category": "People",
+   "clips": 3,
+   "quality": 0.8,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "brother",
+   "en": "Brother",
+   "category": "People",
+   "clips": 3,
+   "quality": 0.8,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "card",
+   "en": "Card",
+   "category": "Home",
+   "clips": 3,
+   "quality": 0.77,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "cell-phone",
+   "en": "Cell phone",
+   "category": "Electronics",
+   "clips": 3,
+   "quality": 0.8,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "child",
+   "en": "Child",
+   "category": "People",
+   "clips": 3,
+   "quality": 0.85,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "city",
+   "en": "City",
+   "category": "Places",
+   "clips": 3,
+   "quality": 0.84,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "clock",
+   "en": "Clock",
+   "category": "Electronics",
+   "clips": 3,
+   "quality": 0.76,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "cold",
+   "en": "cold",
+   "category": "Adjectives",
+   "clips": 3,
+   "quality": 0.77,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "colour",
+   "en": "Colour",
+   "category": "Colours",
+   "clips": 3,
+   "quality": 0.83,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "computer",
+   "en": "Computer",
+   "category": "Electronics",
+   "clips": 3,
+   "quality": 0.82,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "cool",
+   "en": "cool",
+   "category": "Adjectives",
+   "clips": 3,
+   "quality": 0.87,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "court",
+   "en": "Court",
+   "category": "Places",
+   "clips": 3,
+   "quality": 0.74,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "crowd",
+   "en": "Crowd",
+   "category": "People",
+   "clips": 3,
+   "quality": 0.83,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "daughter",
+   "en": "Daughter",
+   "category": "People",
+   "clips": 3,
+   "quality": 0.85,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "dead",
+   "en": "dead",
+   "category": "Adjectives",
+   "clips": 3,
+   "quality": 0.72,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "death",
+   "en": "Death",
+   "category": "Society",
+   "clips": 3,
+   "quality": 0.77,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "deep",
+   "en": "deep",
+   "category": "Adjectives",
+   "clips": 3,
+   "quality": 0.65,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "dirty",
+   "en": "dirty",
+   "category": "Adjectives",
+   "clips": 3,
+   "quality": 0.84,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "dry",
+   "en": "dry",
+   "category": "Adjectives",
+   "clips": 3,
+   "quality": 0.85,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "election",
+   "en": "Election",
+   "category": "Society",
+   "clips": 3,
+   "quality": 0.92,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "energy",
+   "en": "Energy",
+   "category": "Society",
+   "clips": 3,
+   "quality": 0.78,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "evening",
+   "en": "Evening",
+   "category": "Days and Time",
+   "clips": 3,
+   "quality": 0.9,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "ex-monsoon",
+   "en": "Ex. Monsoon",
+   "category": "Seasons",
+   "clips": 3,
+   "quality": 0.77,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "exercise",
+   "en": "Exercise",
+   "category": "Society",
+   "clips": 3,
+   "quality": 0.81,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "extra",
+   "en": "Extra",
+   "category": "Places",
+   "clips": 14,
+   "quality": 0.9,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "fall",
+   "en": "Fall",
+   "category": "Seasons",
+   "clips": 3,
+   "quality": 0.87,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "family",
+   "en": "Family",
+   "category": "People",
+   "clips": 3,
+   "quality": 0.73,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "famous",
+   "en": "famous",
+   "category": "Adjectives",
+   "clips": 3,
+   "quality": 0.78,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "fan",
+   "en": "Fan",
+   "category": "Electronics",
+   "clips": 3,
+   "quality": 0.84,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "fast",
+   "en": "fast",
+   "category": "Adjectives",
+   "clips": 3,
+   "quality": 0.84,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "father",
+   "en": "Father",
+   "category": "People",
+   "clips": 3,
+   "quality": 0.82,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "friday",
+   "en": "Friday",
+   "category": "Days and Time",
+   "clips": 3,
+   "quality": 0.8,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "friend",
+   "en": "Friend",
+   "category": "People",
+   "clips": 3,
+   "quality": 0.7,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "gift",
+   "en": "Gift",
+   "category": "Home",
+   "clips": 3,
+   "quality": 0.69,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "girl",
+   "en": "Girl",
+   "category": "People",
+   "clips": 3,
+   "quality": 0.77,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "god",
+   "en": "God",
+   "category": "Society",
+   "clips": 3,
+   "quality": 0.72,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "good",
+   "en": "good",
+   "category": "Adjectives",
+   "clips": 3,
+   "quality": 0.88,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "grandfather",
+   "en": "Grandfather",
+   "category": "People",
+   "clips": 3,
+   "quality": 0.76,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "grandmother",
+   "en": "Grandmother",
+   "category": "People",
+   "clips": 3,
+   "quality": 0.86,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "grey",
+   "en": "Grey",
+   "category": "Colours",
+   "clips": 3,
+   "quality": 0.81,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "ground",
+   "en": "Ground",
+   "category": "Places",
+   "clips": 3,
+   "quality": 0.85,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "gun",
+   "en": "Gun",
+   "category": "Society",
+   "clips": 3,
+   "quality": 0.82,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "hard",
+   "en": "hard",
+   "category": "Adjectives",
+   "clips": 3,
+   "quality": 0.7,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "he",
+   "en": "he",
+   "category": "Pronouns",
+   "clips": 3,
+   "quality": 0.91,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "healthy",
+   "en": "healthy",
+   "category": "Adjectives",
+   "clips": 3,
+   "quality": 0.78,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "heavy",
+   "en": "heavy",
+   "category": "Adjectives",
+   "clips": 3,
+   "quality": 0.83,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "high",
+   "en": "high",
+   "category": "Adjectives",
+   "clips": 3,
+   "quality": 0.66,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "hospital",
+   "en": "Hospital",
+   "category": "Places",
+   "clips": 3,
+   "quality": 0.88,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "hot",
+   "en": "hot",
+   "category": "Adjectives",
+   "clips": 3,
+   "quality": 0.82,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "hour",
+   "en": "Hour",
+   "category": "Days and Time",
+   "clips": 3,
+   "quality": 0.88,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "house",
+   "en": "House",
+   "category": "Places",
+   "clips": 3,
+   "quality": 0.85,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "husband",
+   "en": "Husband",
+   "category": "People",
+   "clips": 3,
+   "quality": 0.81,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "i",
+   "en": "I",
+   "category": "Pronouns",
+   "clips": 3,
+   "quality": 0.81,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "india",
+   "en": "India",
+   "category": "Places",
+   "clips": 3,
+   "quality": 0.84,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "it",
+   "en": "it",
+   "category": "Pronouns",
+   "clips": 3,
+   "quality": 0.92,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "king",
+   "en": "King",
+   "category": "People",
+   "clips": 3,
+   "quality": 0.83,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "lamp",
+   "en": "Lamp",
+   "category": "Electronics",
+   "clips": 3,
+   "quality": 0.72,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "library",
+   "en": "Library",
+   "category": "Places",
+   "clips": 3,
+   "quality": 0.77,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "light",
+   "en": "light",
+   "category": "Adjectives",
+   "clips": 3,
+   "quality": 0.72,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "location",
+   "en": "Location",
+   "category": "Places",
+   "clips": 3,
+   "quality": 0.84,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "long",
+   "en": "long",
+   "category": "Adjectives",
+   "clips": 3,
+   "quality": 0.93,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "low",
+   "en": "low",
+   "category": "Adjectives",
+   "clips": 3,
+   "quality": 0.8,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "market",
+   "en": "Market",
+   "category": "Places",
+   "clips": 3,
+   "quality": 0.78,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "marriage",
+   "en": "Marriage",
+   "category": "Society",
+   "clips": 3,
+   "quality": 0.8,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "medicine",
+   "en": "Medicine",
+   "category": "Society",
+   "clips": 3,
+   "quality": 0.81,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "minute",
+   "en": "Minute",
+   "category": "Days and Time",
+   "clips": 3,
+   "quality": 0.78,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "monday",
+   "en": "Monday",
+   "category": "Days and Time",
+   "clips": 3,
+   "quality": 0.81,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "money",
+   "en": "Money",
+   "category": "Society",
+   "clips": 3,
+   "quality": 0.82,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "month",
+   "en": "Month",
+   "category": "Days and Time",
+   "clips": 3,
+   "quality": 0.65,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "morning",
+   "en": "Morning",
+   "category": "Days and Time",
+   "clips": 3,
+   "quality": 0.79,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "mother",
+   "en": "Mother",
+   "category": "People",
+   "clips": 3,
+   "quality": 0.77,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "narrow",
+   "en": "narrow",
+   "category": "Adjectives",
+   "clips": 3,
+   "quality": 0.77,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "neighbour",
+   "en": "Neighbour",
+   "category": "People",
+   "clips": 3,
+   "quality": 0.75,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "new",
+   "en": "new",
+   "category": "Adjectives",
+   "clips": 3,
+   "quality": 0.81,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "newspaper",
+   "en": "Newspaper",
+   "category": "Society",
+   "clips": 3,
+   "quality": 0.83,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "night",
+   "en": "Night",
+   "category": "Days and Time",
+   "clips": 3,
+   "quality": 0.72,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "office",
+   "en": "Office",
+   "category": "Places",
+   "clips": 3,
+   "quality": 0.93,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "old",
+   "en": "old",
+   "category": "Adjectives",
+   "clips": 3,
+   "quality": 0.77,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "orange",
+   "en": "Orange",
+   "category": "Colours",
+   "clips": 3,
+   "quality": 0.88,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "parent",
+   "en": "Parent",
+   "category": "People",
+   "clips": 3,
+   "quality": 0.84,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "park",
+   "en": "Park",
+   "category": "Places",
+   "clips": 3,
+   "quality": 0.77,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "peace",
+   "en": "Peace",
+   "category": "Society",
+   "clips": 3,
+   "quality": 0.89,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "pink",
+   "en": "Pink",
+   "category": "Colours",
+   "clips": 3,
+   "quality": 0.74,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "player",
+   "en": "Player",
+   "category": "People",
+   "clips": 3,
+   "quality": 0.81,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "president",
+   "en": "President",
+   "category": "People",
+   "clips": 3,
+   "quality": 0.75,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "price",
+   "en": "Price",
+   "category": "Society",
+   "clips": 3,
+   "quality": 0.84,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "queen",
+   "en": "Queen",
+   "category": "People",
+   "clips": 3,
+   "quality": 0.76,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "race-ethnicity",
+   "en": "Race (ethnicity)",
+   "category": "Society",
+   "clips": 3,
+   "quality": 0.85,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "religion",
+   "en": "Religion",
+   "category": "Society",
+   "clips": 3,
+   "quality": 0.81,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "restaurant",
+   "en": "Restaurant",
+   "category": "Places",
+   "clips": 3,
+   "quality": 0.81,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "ring",
+   "en": "Ring",
+   "category": "Home",
+   "clips": 3,
+   "quality": 0.78,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "saturday",
+   "en": "Saturday",
+   "category": "Days and Time",
+   "clips": 3,
+   "quality": 0.75,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "school",
+   "en": "School",
+   "category": "Places",
+   "clips": 3,
+   "quality": 0.86,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "science",
+   "en": "Science",
+   "category": "Society",
+   "clips": 3,
+   "quality": 0.8,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "season",
+   "en": "Season",
+   "category": "Seasons",
+   "clips": 3,
+   "quality": 0.76,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "second",
+   "en": "Second",
+   "category": "Days and Time",
+   "clips": 3,
+   "quality": 0.83,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "shallow",
+   "en": "shallow",
+   "category": "Adjectives",
+   "clips": 3,
+   "quality": 0.81,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "she",
+   "en": "she",
+   "category": "Pronouns",
+   "clips": 3,
+   "quality": 0.87,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "short",
+   "en": "short",
+   "category": "Adjectives",
+   "clips": 3,
+   "quality": 0.84,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "sick",
+   "en": "sick",
+   "category": "Adjectives",
+   "clips": 3,
+   "quality": 0.81,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "sign",
+   "en": "Sign",
+   "category": "Society",
+   "clips": 3,
+   "quality": 0.78,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "sister",
+   "en": "Sister",
+   "category": "People",
+   "clips": 3,
+   "quality": 0.76,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "slow",
+   "en": "slow",
+   "category": "Adjectives",
+   "clips": 3,
+   "quality": 0.83,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "small-little",
+   "en": "small little",
+   "category": "Adjectives",
+   "clips": 3,
+   "quality": 0.82,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "soft",
+   "en": "soft",
+   "category": "Adjectives",
+   "clips": 3,
+   "quality": 0.84,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "son",
+   "en": "Son",
+   "category": "People",
+   "clips": 3,
+   "quality": 0.84,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "sport",
+   "en": "Sport",
+   "category": "Society",
+   "clips": 3,
+   "quality": 0.79,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "spring",
+   "en": "Spring",
+   "category": "Seasons",
+   "clips": 3,
+   "quality": 0.94,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "store-or-shop",
+   "en": "Store or Shop",
+   "category": "Places",
+   "clips": 3,
+   "quality": 0.54,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "street-or-road",
+   "en": "Street or Road",
+   "category": "Places",
+   "clips": 3,
+   "quality": 0.78,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "strong",
+   "en": "strong",
+   "category": "Adjectives",
+   "clips": 3,
+   "quality": 0.78,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "summer",
+   "en": "Summer",
+   "category": "Seasons",
+   "clips": 3,
+   "quality": 0.79,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "sunday",
+   "en": "Sunday",
+   "category": "Days and Time",
+   "clips": 3,
+   "quality": 0.77,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "tall",
+   "en": "tall",
+   "category": "Adjectives",
+   "clips": 3,
+   "quality": 0.87,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "team",
+   "en": "Team",
+   "category": "Society",
+   "clips": 3,
+   "quality": 0.86,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "technology",
+   "en": "Technology",
+   "category": "Society",
+   "clips": 3,
+   "quality": 0.82,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "they",
+   "en": "they",
+   "category": "Pronouns",
+   "clips": 3,
+   "quality": 0.87,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "thursday",
+   "en": "Thursday",
+   "category": "Days and Time",
+   "clips": 3,
+   "quality": 0.51,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "time",
+   "en": "Time",
+   "category": "Days and Time",
+   "clips": 3,
+   "quality": 0.68,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "today",
+   "en": "Today",
+   "category": "Days and Time",
+   "clips": 3,
+   "quality": 0.92,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "tomorrow",
+   "en": "Tomorrow",
+   "category": "Days and Time",
+   "clips": 3,
+   "quality": 0.76,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "tool",
+   "en": "Tool",
+   "category": "Home",
+   "clips": 3,
+   "quality": 0.8,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "train-station",
+   "en": "Train Station",
+   "category": "Places",
+   "clips": 3,
+   "quality": 0.73,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "tuesday",
+   "en": "Tuesday",
+   "category": "Days and Time",
+   "clips": 3,
+   "quality": 0.78,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "university",
+   "en": "University",
+   "category": "Places",
+   "clips": 3,
+   "quality": 0.85,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "war",
+   "en": "War",
+   "category": "Society",
+   "clips": 3,
+   "quality": 0.86,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "warm",
+   "en": "warm",
+   "category": "Adjectives",
+   "clips": 3,
+   "quality": 0.84,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "we",
+   "en": "we",
+   "category": "Pronouns",
+   "clips": 3,
+   "quality": 0.88,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "weak",
+   "en": "weak",
+   "category": "Adjectives",
+   "clips": 3,
+   "quality": 0.85,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "wednesday",
+   "en": "Wednesday",
+   "category": "Days and Time",
+   "clips": 3,
+   "quality": 0.75,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "week",
+   "en": "Week",
+   "category": "Days and Time",
+   "clips": 3,
+   "quality": 0.75,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "wet",
+   "en": "wet",
+   "category": "Adjectives",
+   "clips": 3,
+   "quality": 0.82,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "white",
+   "en": "White",
+   "category": "Colours",
+   "clips": 3,
+   "quality": 0.72,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "wide",
+   "en": "wide",
+   "category": "Adjectives",
+   "clips": 3,
+   "quality": 0.9,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "winter",
+   "en": "Winter",
+   "category": "Seasons",
+   "clips": 3,
+   "quality": 0.7,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "woman",
+   "en": "Woman",
+   "category": "People",
+   "clips": 3,
+   "quality": 0.78,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "year",
+   "en": "Year",
+   "category": "Days and Time",
+   "clips": 3,
+   "quality": 0.74,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "yesterday",
+   "en": "Yesterday",
+   "category": "Days and Time",
+   "clips": 3,
+   "quality": 0.77,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "you",
+   "en": "you",
+   "category": "Pronouns",
+   "clips": 3,
+   "quality": 0.71,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "you-plural",
+   "en": "you (plural)",
+   "category": "Pronouns",
+   "clips": 3,
+   "quality": 0.87,
+   "source": "INCLUDE"
+  },
+  {
+   "id": "young",
+   "en": "young",
+   "category": "Adjectives",
+   "clips": 3,
+   "quality": 0.79,
+   "source": "INCLUDE"
   }
  ]
 }
