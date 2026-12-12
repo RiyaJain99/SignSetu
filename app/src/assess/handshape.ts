@@ -23,6 +23,8 @@ export interface HandFeatures {
   curl: number[]; // 5 values, per finger
   spread: number[]; // 3 values: index-middle, middle-ring, ring-pinky (degrees / 30)
   thumbToIndex: number; // thumb tip to index knuckle, in palm sizes
+  thumbTips: number[]; // thumb tip to the other 4 fingertips, in palm sizes (tells C / O / S apart)
+  point: [number, number]; // which way the hand points (wrist -> middle knuckle), |x| so mirroring doesn't matter
 }
 
 const palmSize = (h: Point3[]) => Math.hypot(h[9][0] - h[0][0], h[9][1] - h[0][1], h[9][2] - h[0][2]) || 1;
@@ -40,7 +42,17 @@ export function handFeatures(h: Point3[]): HandFeatures {
     angleDeg(dir(9, 12), dir(13, 16)),
     angleDeg(dir(13, 16), dir(17, 20)),
   ].map((a) => a / 30);
-  return { curl, spread, thumbToIndex: d(h[4], h[5]) / palmSize(h) };
+  const ps = palmSize(h);
+  const px = h[9][0] - h[0][0];
+  const py = h[9][1] - h[0][1];
+  const pl = Math.hypot(px, py) || 1;
+  return {
+    curl,
+    spread,
+    thumbToIndex: d(h[4], h[5]) / ps,
+    thumbTips: [8, 12, 16, 20].map((t) => d(h[4], h[t]) / ps),
+    point: [Math.abs(px) / pl, py / pl],
+  };
 }
 
 export interface ShapeSample {
@@ -60,6 +72,11 @@ export interface ShapeResult {
 
 /** Max curl difference per finger that still counts as the same shape. */
 export const CURL_TOL = 0.38;
+const W_TIPS = 0.3;
+const W_POINT = 1;
+/** Max summed thumb-to-fingertip difference, and pointing difference, still counted as the same shape. */
+const TIPS_TOL = 1.2;
+const POINT_TOL = 0.6;
 
 function handsTouch(a: Point3[], b: Point3[]): boolean {
   const s = (palmSize(a) + palmSize(b)) / 2;
@@ -71,8 +88,11 @@ function handsTouch(a: Point3[], b: Point3[]): boolean {
 function diffHand(a: HandFeatures, r: HandFeatures) {
   const curl = a.curl.map((v, i) => v - r.curl[i]);
   const spread = a.spread.map((v, i) => v - r.spread[i]);
-  const cost = curl.reduce((s, v) => s + Math.abs(v), 0) + 0.4 * spread.reduce((s, v) => s + Math.abs(v), 0) + 0.5 * Math.abs(a.thumbToIndex - r.thumbToIndex);
-  return { curl, spread, cost };
+  const tips = a.thumbTips.reduce((s, v, i) => s + Math.abs(v - r.thumbTips[i]), 0);
+  const point = Math.hypot(a.point[0] - r.point[0], a.point[1] - r.point[1]);
+  const cost =
+    curl.reduce((s, v) => s + Math.abs(v), 0) + 0.4 * spread.reduce((s, v) => s + Math.abs(v), 0) + 0.5 * Math.abs(a.thumbToIndex - r.thumbToIndex) + W_TIPS * tips + W_POINT * point;
+  return { curl, spread, cost, tips, point };
 }
 
 /** Compare a live attempt (1 or 2 hands) with one reference sample. */
@@ -116,6 +136,9 @@ export function assessHandshape(attempt: Point3[][], samples: ShapeSample[]): Sh
     const verb = worst.v > 0 ? 'Straighten' : 'Bend';
     return { ok: false, score, code: `${worst.v > 0 ? 'straighten' : 'bend'}-${name}`, tip: `${verb} your ${name}${name === 'thumb' ? '' : ' finger'}${which ? ` on ${which}` : ''}.`, fingers };
   }
+  if (best.c.diffs.some((x) => x.point > POINT_TOL))
+    return { ok: false, score, code: 'point', tip: 'Turn your hand so it points the same way as the picture.', fingers };
+  if (best.c.diffs.some((x) => x.tips > TIPS_TOL)) return { ok: false, score, code: 'thumb', tip: 'Check where your thumb touches your fingers, like the picture.', fingers };
   if (!best.c.touch) return { ok: false, score, code: 'touch', tip: 'Check whether your hands should touch, like the picture.', fingers };
   const spreadOff = best.c.diffs.some((x) => x.spread.some((v) => Math.abs(v) > 0.8));
   if (spreadOff) return { ok: false, score, code: 'spread', tip: 'Close, check how far apart your fingers are.', fingers };

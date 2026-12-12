@@ -1,18 +1,23 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useMode } from '../components/mode';
 import { IMG } from '../data/images';
-import { loadReference, slug, useCatalog, type SignEntry } from '../data/catalog';
+import { loadReference, loadStaticReference, slug, useCatalog, type SignEntry, type StaticReference } from '../data/catalog';
+import HandShapeVisual from '../components/HandShapeVisual';
+import { assessHandshape, FINGERS, type ShapeResult } from '../assess/handshape';
 import SignVisual from '../components/SignVisual';
 import ReferencePlayer from '../components/ReferencePlayer';
 import { assess, type Feedback } from '../assess';
 import { recordAttempt } from '../lib/progress';
-import type { SignRecording } from '../lib/types';
+import type { Frame, Point3, SignRecording } from '../lib/types';
 import { useLandmarkStream } from '../lib/useLandmarkStream';
 import { normalizeRecording, trimIdle } from '../lib/normalize';
 
-type Phase = 'idle' | 'camera' | 'countdown' | 'recording' | 'checking' | 'result';
+type Phase = 'idle' | 'camera' | 'countdown' | 'recording' | 'checking' | 'holding' | 'result';
 const RECORD_MS = 3000;
+/** Still signs: matching frames in a row needed to pass (~0.5 s), and how long to keep trying. */
+const HOLD_FRAMES = 15;
+const HOLD_TIMEOUT_MS = 20000;
 
 const BTN_PRIMARY =
   'inline-flex items-center justify-center gap-gutter-sm bg-light-primary text-light-on-primary px-gutter-lg py-gutter-md rounded-none font-label hover:bg-light-primary-container focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink-coffee transition-colors duration-state-change ease-state-change disabled:opacity-60';
@@ -21,6 +26,22 @@ const BTN_SECONDARY =
 
 /** Coaching text: hand-written lesson if there is one, otherwise generic guidance for any sign. */
 function contentFor(sign: SignEntry) {
+  if (sign.kind === 'static') {
+    const what = sign.category === 'Numbers' ? `number ${sign.en}` : `letter ${sign.en}`;
+    return {
+      title: sign.en,
+      category: sign.category.toUpperCase(),
+      heroTitle: `${sign.category === 'Numbers' ? 'Number' : 'Letter'} ${sign.en}`,
+      note: `Copy the hand shape for ${what}, then hold it still in the mirror. The check looks at each finger and tells you which one to bend or straighten.`,
+      tip: 'Gentle Tip: Hold your hand up near your chest, fingers facing the camera',
+      handTip: 'Look at which fingers are bent and which are straight in the picture. The red dots are the fingertips.',
+      breakdownTitle: `How to Sign ${what}`,
+      step1: 'Make the shape slowly, one finger at a time, copying the picture.',
+      step2: 'Hold it still for a moment. When every finger matches, the mirror turns green.',
+      parentNote: `Parent note: Fingerspell family names together, one letter a day is plenty.`,
+      short: sign.category === 'Numbers' ? 'Number' : 'Letter',
+    };
+  }
   const l = sign.lesson;
   return {
     title: sign.en,
@@ -67,8 +88,44 @@ function Studio({ sign, catalog }: { sign: SignEntry; catalog: SignEntry[] }) {
   const [showTip, setShowTip] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const [shape, setShape] = useState<ShapeResult | null>(null);
+  const [held, setHeld] = useState(0);
   const cameraOn = phase !== 'idle';
-  const { status, error, record } = useLandmarkStream(videoRef, canvasRef, cameraOn);
+  const isStatic = sign.kind === 'static';
+
+  // live hand-shape check for still signs, run on every camera frame while holding
+  const hold = useRef<{ ref: StaticReference; streak: number; n: number; code: string; timer: number } | null>(null);
+  const finishHold = useCallback(
+    (passed: boolean) => {
+      const h = hold.current;
+      if (!h) return;
+      clearTimeout(h.timer);
+      hold.current = null;
+      recordAttempt(sign.id, passed);
+      setPhase('result');
+    },
+    [sign.id],
+  );
+  const onFrame = useCallback(
+    (f: Frame, aspect: number) => {
+      const h = hold.current;
+      if (!h) return;
+      const hands = [f.rh, f.lh].filter((x): x is Point3[] => !!x).map((hd) => hd.map(([x, y, z]) => [x * aspect, y, z] as Point3));
+      const r = assessHandshape(hands, h.ref.samples);
+      h.streak = r.ok ? h.streak + 1 : 0;
+      h.n++;
+      // re-render a few times a second, or straight away when the advice changes
+      if (r.code !== h.code || h.n % 4 === 0 || h.streak >= HOLD_FRAMES) {
+        h.code = r.code;
+        setShape(r);
+        setHeld(Math.min(1, h.streak / HOLD_FRAMES));
+      }
+      if (h.streak >= HOLD_FRAMES) finishHold(true);
+    },
+    [finishHold],
+  );
+  useEffect(() => () => clearTimeout(hold.current?.timer), []);
+  const { status, error, record } = useLandmarkStream(videoRef, canvasRef, cameraOn, isStatic ? onFrame : undefined);
 
   const pick = (id: string) => {
     navigate(`/practice?sign=${id}`);
@@ -84,6 +141,19 @@ function Studio({ sign, catalog }: { sign: SignEntry; catalog: SignEntry[] }) {
     while (statusRef.current !== 'live') {
       if (statusRef.current === 'error' || performance.now() - t0 > 30000) return;
       await new Promise((r) => setTimeout(r, 100));
+    }
+    if (isStatic) {
+      setShape(null);
+      setHeld(0);
+      const ref = await loadStaticReference(sign.id);
+      if (!ref || !ref.samples.length) {
+        setMessage(`The hand-shape picture for ${sign.en} isn't added yet (needs public/references/static/${sign.id}.json).`);
+        setPhase('result');
+        return;
+      }
+      hold.current = { ref, streak: 0, n: 0, code: '', timer: window.setTimeout(() => finishHold(false), HOLD_TIMEOUT_MS) };
+      setPhase('holding');
+      return;
     }
     // record about as long as the reference sign takes, plus a little slack
     const reference = await loadReference(sign.id);
@@ -121,7 +191,9 @@ function Studio({ sign, catalog }: { sign: SignEntry; catalog: SignEntry[] }) {
 
   const busy = phase === 'countdown' || phase === 'recording' || phase === 'checking';
   const checkLabel =
-    phase === 'countdown' ? `Get ready… ${count}` : phase === 'recording' ? `Sign now (${recSeconds} s)…` : phase === 'checking' ? 'Checking…' : phase === 'result' ? 'Try Again' : 'Check My Sign';
+    phase === 'holding'
+      ? 'Stop'
+      : phase === 'countdown' ? `Get ready… ${count}` : phase === 'recording' ? `Sign now (${recSeconds} s)…` : phase === 'checking' ? 'Checking…' : phase === 'result' ? 'Try Again' : 'Check My Sign';
 
   return (
     <>
@@ -149,7 +221,39 @@ function Studio({ sign, catalog }: { sign: SignEntry; catalog: SignEntry[] }) {
 
             {/* Live feedback */}
             <div className="flex flex-col items-start gap-gutter-sm" aria-live="polite">
-              {feedback?.passed ? (
+              {isStatic ? (
+                <>
+                  <span
+                    role="status"
+                    className={`inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-none font-label ${shape?.ok ? 'bg-success text-on-success' : 'bg-warning text-on-warning'}`}
+                  >
+                    <span className="material-symbols-outlined text-label-lg" aria-hidden="true">{shape?.ok ? 'check_circle' : 'pan_tool'}</span>
+                    <span>
+                      {phase === 'result' && shape?.ok && held >= 1
+                        ? `${lesson.heroTitle} matched! Well done.`
+                        : phase === 'holding' && shape?.ok
+                          ? 'That’s it, hold still…'
+                          : shape
+                            ? shape.tip
+                            : phase === 'holding'
+                              ? 'Show your hand in the mirror.'
+                              : lesson.tip}
+                    </span>
+                  </span>
+                  {shape && shape.fingers.length > 0 && (
+                    <ul className="font-label text-label-sm flex flex-wrap gap-x-gutter-md gap-y-gutter-xs">
+                      {FINGERS.map((f, i) => (
+                        <li key={f} className={shape.fingers[i] ? 'text-success' : 'text-light-primary'}>
+                          {shape.fingers[i] ? '✓' : '✗'} {f.toUpperCase()}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                  {phase === 'result' && !(shape?.ok && held >= 1) && !message && (
+                    <p className="font-body text-body-md text-light-on-surface-variant max-w-prose">Not quite yet. Compare your fingers with the picture and try again.</p>
+                  )}
+                </>
+              ) : feedback?.passed ? (
                 <span role="status" className="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs bg-success text-on-success rounded-none font-label">
                   <span className="material-symbols-outlined text-label-lg" aria-hidden="true">check_circle</span>
                   <span>Sign Matched! {feedback.tip}</span>
@@ -174,7 +278,7 @@ function Studio({ sign, catalog }: { sign: SignEntry; catalog: SignEntry[] }) {
             </div>
 
             <div className="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
-              <button type="button" onClick={check} disabled={busy || status === 'starting'} className={BTN_PRIMARY}>
+              <button type="button" onClick={phase === 'holding' ? () => finishHold(false) : check} disabled={busy || status === 'starting'} className={BTN_PRIMARY}>
                 <span className="material-symbols-outlined text-title-md" aria-hidden="true">videocam</span>
                 <span>{status === 'starting' ? 'Opening camera…' : checkLabel}</span>
               </button>
@@ -197,7 +301,9 @@ function Studio({ sign, catalog }: { sign: SignEntry; catalog: SignEntry[] }) {
 
             <div className="relative w-[340px] h-[340px] md:w-[410px] md:h-[410px] rounded-full overflow-hidden border-4 border-paper-parchment shadow-[0_12px_28px_rgba(37,25,22,0.16)] bg-paper-ochre">
               {!cameraOn &&
-                (sign.hasReference ? (
+                (isStatic ? (
+                  <HandShapeVisual sign={sign} className="p-10" />
+                ) : sign.hasReference ? (
                   <ReferencePlayer id={sign.id} className="w-full h-full p-8" />
                 ) : (
                   <img src={IMG[0]} alt="Parent and child practicing Indian Sign Language together" className="w-full h-full object-cover" />
@@ -213,9 +319,26 @@ function Studio({ sign, catalog }: { sign: SignEntry; catalog: SignEntry[] }) {
                 </div>
               )}
 
+              {(phase === 'holding' || (phase === 'result' && isStatic)) && (
+                <svg viewBox="0 0 100 100" className="absolute inset-0 w-full h-full -rotate-90 pointer-events-none" aria-hidden="true">
+                  <circle cx="50" cy="50" r="48" fill="none" stroke={shape?.ok ? '#3F7D4E' : '#C84B31'} strokeWidth="3" strokeDasharray={`${held * 301.6} 301.6`} strokeLinecap="round" />
+                </svg>
+              )}
               <div className="absolute bottom-5 inset-x-0 flex items-center justify-center gap-gutter-sm">
                 <span className={`px-gutter-md py-gutter-xs font-label text-label-sm ${phase === 'recording' ? 'bg-accent text-paper-parchment' : 'bg-ink-coffee text-paper-parchment'}`}>
-                  {phase === 'recording' ? '● RECORDING' : status === 'starting' ? 'LOADING…' : cameraOn ? 'LIVE MIRROR' : sign.hasReference ? 'MOVING GUIDE' : 'LIVE MIRROR'}
+                  {phase === 'recording'
+                    ? '● RECORDING'
+                    : phase === 'holding'
+                      ? `HOLD ${Math.round(held * 100)}%`
+                      : status === 'starting'
+                        ? 'LOADING…'
+                        : cameraOn
+                          ? 'LIVE MIRROR'
+                          : isStatic
+                            ? 'HAND SHAPE'
+                            : sign.hasReference
+                              ? 'MOVING GUIDE'
+                              : 'LIVE MIRROR'}
                 </span>
                 <button
                   type="button"
@@ -275,7 +398,7 @@ function Studio({ sign, catalog }: { sign: SignEntry; catalog: SignEntry[] }) {
 
           <div className="lg:col-span-6 flex flex-col items-end gap-gutter-lg">
             <div className="w-full max-w-md aspect-[4/3] overflow-hidden blob-cut bg-paper-ochre">
-              {sign.lesson ? <SignVisual sign={sign} /> : <ReferencePlayer id={sign.id} className="w-full h-full" />}
+              {sign.lesson || isStatic ? <SignVisual sign={sign} /> : <ReferencePlayer id={sign.id} className="w-full h-full" />}
             </div>
             <div className="flex items-center gap-gutter-md bg-paper-ochre p-gutter-sm -rotate-1 shadow-[0_8px_20px_rgba(37,25,22,0.12)]">
               <div className="w-24 h-24 overflow-hidden shrink-0">
@@ -329,7 +452,7 @@ function Studio({ sign, catalog }: { sign: SignEntry; catalog: SignEntry[] }) {
                     <span className={`font-title text-title-md text-ink-coffee group-hover:underline decoration-accent decoration-2 underline-offset-4 ${l.id === sign.id ? 'underline' : ''}`}>
                       {String(((idx + i) % group.length) + 1).padStart(2, '0')} · {l.en}
                     </span>
-                    <span className="font-body text-body-md text-light-on-surface-variant">{l.lesson?.short ?? (l.hasReference ? 'Moving guide available' : 'Guide coming soon')}</span>
+                    <span className="font-body text-body-md text-light-on-surface-variant">{l.lesson?.short ?? (l.kind === 'static' ? (l.hasReference ? 'Hand shape check' : 'Picture coming soon') : l.hasReference ? 'Moving guide available' : 'Guide coming soon')}</span>
                   </div>
                 </button>
               );

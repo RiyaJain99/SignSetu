@@ -9,7 +9,17 @@ export type StreamStatus = 'off' | 'starting' | 'live' | 'error';
  * Opens the camera into `videoRef`, runs MediaPipe on every frame and draws the
  * skeleton on `canvasRef` while `enabled` is true. `record(ms)` collects frames.
  */
-export function useLandmarkStream(videoRef: RefObject<HTMLVideoElement | null>, canvasRef: RefObject<HTMLCanvasElement | null>, enabled: boolean) {
+export function useLandmarkStream(
+  videoRef: RefObject<HTMLVideoElement | null>,
+  canvasRef: RefObject<HTMLCanvasElement | null>,
+  enabled: boolean,
+  /** called with every detected frame; aspect = video width / height */
+  onFrame?: (f: Frame, aspect: number) => void,
+) {
+  const onFrameRef = useRef(onFrame);
+  useEffect(() => {
+    onFrameRef.current = onFrame;
+  }, [onFrame]);
   const [status, setStatus] = useState<StreamStatus>('off');
   const [error, setError] = useState<string | null>(null);
   const recRef = useRef<{ frames: Frame[]; start: number } | null>(null);
@@ -55,6 +65,7 @@ export function useLandmarkStream(videoRef: RefObject<HTMLVideoElement | null>, 
               const rec = recRef.current;
               const f = toFrame(res, rec ? now - rec.start : 0);
               if (rec) rec.frames.push(f);
+              onFrameRef.current?.(f, v.videoWidth / (v.videoHeight || 1));
               drawFrame(ctx, f, { pose: '#FBF6EE', left: '#F5E4D3', right: '#C84B31', lineWidth: 4 });
             }
           }
