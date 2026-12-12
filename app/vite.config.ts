@@ -26,6 +26,12 @@ export default defineConfig({
         // sign references (hundreds of JSON files) are cached as they are used, not upfront
         runtimeCaching: [
           {
+            // the sign lists change whenever new references are merged in, so always try the network first
+            urlPattern: ({ url }) => url.pathname.endsWith('/references/index.json') || url.pathname.endsWith('/references/static/index.json'),
+            handler: 'NetworkFirst',
+            options: { cacheName: 'sign-index' },
+          },
+          {
             urlPattern: ({ url }) => url.pathname.includes('/references/'),
             handler: 'StaleWhileRevalidate',
             options: { cacheName: 'sign-references', expiration: { maxEntries: 600 } },
