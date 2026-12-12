@@ -1,9 +1,11 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
-import Layout from './components/Layout';
+import Layout, { SignInGate } from './components/Layout';
 import { ModeProvider } from './components/mode';
 import Capture from './pages/Capture';
+import Family from './pages/Family';
 import Fingerspell from './pages/Fingerspell';
 import Learn from './pages/Learn';
+import Login from './pages/Login';
 import Progress from './pages/Progress';
 import Quiz from './pages/Quiz';
 import ParentGuide from './pages/ParentGuide';
@@ -15,7 +17,7 @@ export default function App() {
     <ModeProvider>
       <BrowserRouter>
         <Routes>
-          <Route element={<Layout />}>
+          <Route element={<SignInGate><Layout /></SignInGate>}>
             <Route path="/" element={<Navigate to="/learn" replace />} />
             <Route path="/practice" element={<PracticeStudio />} />
             <Route path="/learn" element={<Learn />} />
@@ -25,6 +27,8 @@ export default function App() {
             <Route path="/spell" element={<Fingerspell />} />
             <Route path="/quiz" element={<Quiz />} />
             <Route path="/progress" element={<Progress />} />
+            <Route path="/login" element={<Login />} />
+            <Route path="/family" element={<Family />} />
             <Route path="/milestones" element={<Navigate to="/progress" replace />} />
             {/* developer tool: record attempts / tuning clips as landmark JSON */}
             <Route path="/capture" element={<Capture />} />

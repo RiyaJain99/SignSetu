@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import SignVisual from '../components/SignVisual';
 import { Bar, BTN_PRIMARY, BTN_SECONDARY, CHIP, Kicker, TornNote } from '../components/ui';
 import { categoriesOf, useCatalog } from '../data/catalog';
+import { chooseLearner, useAccount } from '../lib/account';
 import { badges } from '../lib/badges';
 import { accuracy, dayKey, dayStreak, isMastered, isWeak, resetProgress, useProgress, type SignProgress } from '../lib/progress';
 
@@ -14,6 +15,8 @@ const STATUS_TONE: Record<string, string> = { Revise: 'bg-warning text-on-warnin
 export default function Progress() {
   const catalog = useCatalog() ?? [];
   const { store, meta, mastered } = useProgress();
+  const account = useAccount();
+  const learner = account.learners.find((l) => l.id === account.activeId);
   const [unit, setUnit] = useState('All');
   const [sort, setSort] = useState<'weakest' | 'recent' | 'name'>('weakest');
   const [confirmReset, setConfirmReset] = useState(false);
@@ -66,10 +69,26 @@ export default function Progress() {
       <section className="bg-paper-peach px-gutter-lg md:px-page-margin py-section">
         <div className="max-w-7xl mx-auto flex flex-col gap-gutter-xl">
           <div className="flex flex-col gap-gutter-sm">
-            <Kicker>YOUR PROGRESS · SAVED ON THIS DEVICE</Kicker>
+            <Kicker>{learner ? `${learner.name.toUpperCase()}'S PROGRESS · SYNCED TO YOUR ACCOUNT` : 'YOUR PROGRESS · SAVED ON THIS DEVICE'}</Kicker>
             <h1 className="font-display text-display-lg-mobile md:text-display-lg text-ink-coffee">
               {mastered ? `${mastered} Sign${mastered === 1 ? '' : 's'} Mastered Together` : 'Your First Sign Awaits'}
             </h1>
+            {account.learners.length > 1 && (
+              <div role="group" aria-label="Show progress for" className="flex flex-wrap items-center gap-gutter-sm pt-gutter-sm">
+                <span className="font-label text-label-sm text-light-on-surface-variant">SHOW PROGRESS FOR</span>
+                {account.learners.map((l) => (
+                  <button key={l.id} type="button" aria-pressed={l.id === account.activeId} onClick={() => chooseLearner(l.id)} className={CHIP(l.id === account.activeId)}>
+                    {l.name}
+                  </button>
+                ))}
+                <Link to="/family" className="font-label text-label-sm text-ink-coffee underline underline-offset-4">All learners</Link>
+              </div>
+            )}
+            {account.status === 'signedOut' && (
+              <p className="font-body text-body-md text-light-on-surface-variant">
+                <Link to="/login" state={{ from: '/progress' }} className="underline underline-offset-4 text-ink-coffee">Sign in</Link> to keep this progress safe and see it on other devices.
+              </p>
+            )}
           </div>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-gutter-lg">
             {stats.map((s, i) => (
@@ -310,7 +329,7 @@ export default function Progress() {
               onBlur={() => setConfirmReset(false)}
               className="self-start font-label text-label-sm text-light-on-surface-variant underline underline-offset-4 hover:text-light-error"
             >
-              {confirmReset ? 'Tap again to erase all progress on this device' : 'Reset progress'}
+              {confirmReset ? learner ? `Tap again to erase all of ${learner.name}'s progress` : 'Tap again to erase all progress on this device' : 'Reset progress'}
             </button>
           )}
         </div>

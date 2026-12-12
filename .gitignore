@@ -2,3 +2,8 @@ data/*
 !data/.gitkeep
 .venv/
 .DS_Store
+
+# Firebase
+.env
+*-debug.log
+.firebase/

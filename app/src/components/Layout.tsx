@@ -1,6 +1,8 @@
-import { useEffect, useRef } from 'react';
-import { NavLink, Outlet, useLocation } from 'react-router-dom';
+import { useEffect, useRef, type ReactNode } from 'react';
+import { Navigate, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { useMode } from './mode';
+import AccountMenu from './AccountMenu';
+import { guestChosen, useAccount } from '../lib/account';
 import { useProgress } from '../lib/progress';
 
 const LINKS = [
@@ -13,6 +15,14 @@ const LINKS = [
   { to: '/guide', label: 'Parent Guide' },
 ];
 
+
+/** First visit: show the sign-in page. Anyone can still choose to practise without an account. */
+export function SignInGate({ children }: { children: ReactNode }) {
+  const { status } = useAccount();
+  const { pathname } = useLocation();
+  if (status === 'signedOut' && pathname !== '/login' && !guestChosen()) return <Navigate to="/login" state={{ from: pathname }} replace />;
+  return children;
+}
 
 export default function Layout() {
   const { mode, setMode } = useMode();
@@ -87,6 +97,8 @@ export default function Layout() {
               </button>
             ))}
           </div>
+
+          <AccountMenu />
         </div>
       </header>
 

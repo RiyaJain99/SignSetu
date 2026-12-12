@@ -24,6 +24,11 @@ npm run build      # production build + service worker
 
 The camera only works on `localhost` or HTTPS. To try it on a phone, deploy (e.g. Vercel) or use `npm run dev -- --host` with an HTTPS tunnel.
 
+## Accounts and synced progress (optional)
+
+Sign-in (email or Google) and progress synced across devices use Firebase. Without keys the app runs in guest mode.
+Setup: [docs/firebase-setup.md](docs/firebase-setup.md). Keys go in `app/.env.local` (never committed).
+
 ## Make reference signs from videos
 
 ```bash
