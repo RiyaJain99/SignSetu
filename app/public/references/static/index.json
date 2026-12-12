@@ -1,0 +1,256 @@
+{
+ "signs": [
+  {
+   "id": "letter-a",
+   "en": "A",
+   "module": "Alphabet",
+   "hands": 2,
+   "samples": 12
+  },
+  {
+   "id": "letter-b",
+   "en": "B",
+   "module": "Alphabet",
+   "hands": 2,
+   "samples": 8
+  },
+  {
+   "id": "letter-c",
+   "en": "C",
+   "module": "Alphabet",
+   "hands": 1,
+   "samples": 15
+  },
+  {
+   "id": "letter-d",
+   "en": "D",
+   "module": "Alphabet",
+   "hands": 2,
+   "samples": 10
+  },
+  {
+   "id": "letter-e",
+   "en": "E",
+   "module": "Alphabet",
+   "hands": 1,
+   "samples": 8
+  },
+  {
+   "id": "letter-f",
+   "en": "F",
+   "module": "Alphabet",
+   "hands": 2,
+   "samples": 8
+  },
+  {
+   "id": "letter-g",
+   "en": "G",
+   "module": "Alphabet",
+   "hands": 1,
+   "samples": 11
+  },
+  {
+   "id": "letter-h",
+   "en": "H",
+   "module": "Alphabet",
+   "hands": 2,
+   "samples": 15
+  },
+  {
+   "id": "letter-i",
+   "en": "I",
+   "module": "Alphabet",
+   "hands": 1,
+   "samples": 15
+  },
+  {
+   "id": "letter-j",
+   "en": "J",
+   "module": "Alphabet",
+   "hands": 1,
+   "samples": 8
+  },
+  {
+   "id": "letter-k",
+   "en": "K",
+   "module": "Alphabet",
+   "hands": 2,
+   "samples": 14
+  },
+  {
+   "id": "letter-l",
+   "en": "L",
+   "module": "Alphabet",
+   "hands": 1,
+   "samples": 15
+  },
+  {
+   "id": "letter-m",
+   "en": "M",
+   "module": "Alphabet",
+   "hands": 1,
+   "samples": 8
+  },
+  {
+   "id": "letter-n",
+   "en": "N",
+   "module": "Alphabet",
+   "hands": 1,
+   "samples": 9
+  },
+  {
+   "id": "letter-o",
+   "en": "O",
+   "module": "Alphabet",
+   "hands": 1,
+   "samples": 15
+  },
+  {
+   "id": "letter-p",
+   "en": "P",
+   "module": "Alphabet",
+   "hands": 1,
+   "samples": 12
+  },
+  {
+   "id": "letter-q",
+   "en": "Q",
+   "module": "Alphabet",
+   "hands": 1,
+   "samples": 11
+  },
+  {
+   "id": "letter-r",
+   "en": "R",
+   "module": "Alphabet",
+   "hands": 1,
+   "samples": 13
+  },
+  {
+   "id": "letter-s",
+   "en": "S",
+   "module": "Alphabet",
+   "hands": 1,
+   "samples": 8
+  },
+  {
+   "id": "letter-t",
+   "en": "T",
+   "module": "Alphabet",
+   "hands": 2,
+   "samples": 10
+  },
+  {
+   "id": "letter-u",
+   "en": "U",
+   "module": "Alphabet",
+   "hands": 1,
+   "samples": 15
+  },
+  {
+   "id": "letter-v",
+   "en": "V",
+   "module": "Alphabet",
+   "hands": 1,
+   "samples": 15
+  },
+  {
+   "id": "letter-w",
+   "en": "W",
+   "module": "Alphabet",
+   "hands": 1,
+   "samples": 13
+  },
+  {
+   "id": "letter-x",
+   "en": "X",
+   "module": "Alphabet",
+   "hands": 2,
+   "samples": 8
+  },
+  {
+   "id": "letter-y",
+   "en": "Y",
+   "module": "Alphabet",
+   "hands": 1,
+   "samples": 15
+  },
+  {
+   "id": "letter-z",
+   "en": "Z",
+   "module": "Alphabet",
+   "hands": 1,
+   "samples": 13
+  },
+  {
+   "id": "number-0",
+   "en": "0",
+   "module": "Numbers",
+   "hands": 1,
+   "samples": 15
+  },
+  {
+   "id": "number-1",
+   "en": "1",
+   "module": "Numbers",
+   "hands": 1,
+   "samples": 15
+  },
+  {
+   "id": "number-2",
+   "en": "2",
+   "module": "Numbers",
+   "hands": 1,
+   "samples": 15
+  },
+  {
+   "id": "number-3",
+   "en": "3",
+   "module": "Numbers",
+   "hands": 1,
+   "samples": 15
+  },
+  {
+   "id": "number-4",
+   "en": "4",
+   "module": "Numbers",
+   "hands": 1,
+   "samples": 15
+  },
+  {
+   "id": "number-5",
+   "en": "5",
+   "module": "Numbers",
+   "hands": 1,
+   "samples": 15
+  },
+  {
+   "id": "number-6",
+   "en": "6",
+   "module": "Numbers",
+   "hands": 1,
+   "samples": 15
+  },
+  {
+   "id": "number-7",
+   "en": "7",
+   "module": "Numbers",
+   "hands": 1,
+   "samples": 15
+  },
+  {
+   "id": "number-8",
+   "en": "8",
+   "module": "Numbers",
+   "hands": 1,
+   "samples": 15
+  },
+  {
+   "id": "number-9",
+   "en": "9",
+   "module": "Numbers",
+   "hands": 1,
+   "samples": 15
+  }
+ ]
+}
