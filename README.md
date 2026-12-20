@@ -202,13 +202,6 @@ The app reads `references/index.json`, so Learn, Dictionary and Practice cover e
 - [ ] Android app (Capacitor)
 - [ ] Research paper 📝 (draft in progress)
 
-## 👩‍💻 Team
-
-- **Riya Jain** · [@RiyaJain99](https://github.com/RiyaJain99)
-- **Kashvi Agrawal** · [@kashviagrawal04](https://github.com/kashviagrawal04)
-
-Guided by **Dr. Syamasudha Veeragandham**, School of Computer Science and Engineering, VIT Vellore.
-
 ## 🙏 Acknowledgements
 
 - [ISLRTC](https://islrtc.nic.in) for the ISL dictionary
